@@ -1,0 +1,30 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+config/*.local.php
+
+# Uploaded media (keep folder structure only)
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+!uploads/*/
+uploads/*/*
+!uploads/*/.gitkeep
+
+# Build output & caches
+node_modules/
+vendor/
+*.log
+cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+*.swp
+
+# Local notes
+.initial-admin.txt

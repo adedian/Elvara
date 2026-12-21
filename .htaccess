@@ -1,0 +1,54 @@
+# ELVARA — Apache configuration (works on XAMPP and cPanel/shared hosting)
+Options -Indexes -MultiViews
+DirectoryIndex index.php index.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never serve internals over HTTP
+    RewriteRule ^(config|includes|pages|database|tools|\.git|\.claude)(/|$) - [F,L]
+    RewriteRule ^\.env - [F,L]
+    RewriteRule \.(sql|md|log|bak|ini)$ - [F,L]
+
+    # Clean URLs -> front controller (real files/folders such as /admin, /assets, /uploads are served as-is)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    <FilesMatch "\.(css|js|woff2|webp|png|jpg|jpeg|svg|gif|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml font/woff2
+</IfModule>
+
+# Browser caching for static assets (assets are versioned with ?v=)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Block sensitive file types everywhere
+<FilesMatch "(^\.env|\.(sql|sh|bak|log|ini|dist)$|composer\.(json|lock))">
+    Require all denied
+</FilesMatch>
+<Files ".env.example">
+    Require all denied
+</Files>

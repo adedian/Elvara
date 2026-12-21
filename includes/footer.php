@@ -41,7 +41,7 @@ $js = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/app.min.js') ? 'assets/di
       <ul class="footer__contact">
         <li><?= icon('map-pin') ?><span><?= $addr !== '' ? nl2br(e($addr)) : '<span class="muted">Alamat akan segera diperbarui</span>' ?></span></li>
         <li><?= icon('mail') ?><span><?= $mail !== '' ? '<a href="mailto:' . e($mail) . '">' . e($mail) . '</a>' : '<span class="muted">Email akan segera diperbarui</span>' ?></span></li>
-        <li><?= icon('phone') ?><span><?= $phone !== '' ? '<a href="tel:' . e(preg_replace('/[^\d+]/', '', $phone)) . '">' . e($phone) . '</a>' : '<span class="muted">Telepon akan segera diperbarui</span>' ?></span></li>
+        <?php if ($phone !== ''): ?><li><?= icon('phone') ?><span><a href="tel:<?= e(preg_replace('/[^\d+]/', '', $phone)) ?>"><?= e($phone) ?></a></span></li><?php endif; ?>
         <li><?= icon('whatsapp') ?><span><?= $wa !== '' ? '<a href="' . e($wa) . '" target="_blank" rel="noopener">Chat via WhatsApp</a>' : '<span class="muted">WhatsApp akan segera diperbarui</span>' ?></span></li>
       </ul>
     </div>

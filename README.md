@@ -2,7 +2,7 @@
 
 Website company profile **ELVARA** berbasis **PHP Native (tanpa framework) + MySQL (PDO) + HTML5/CSS3/Vanilla JS**, dilengkapi **Admin CMS** penuh. Berjalan di **XAMPP** dan kompatibel dengan **cPanel / shared hosting**.
 
-> Seluruh konten bawaan (layanan, produk, portfolio, artikel, angka statistik, visi/misi, dsb.) adalah **contoh** dan ditandai `is_dummy` / label “Contoh”. Tidak ada alamat, telepon, kapasitas proyek, sertifikasi, atau pencapaian perusahaan yang diklaim — semuanya dapat diganti lewat Admin.
+> Seluruh konten bawaan (layanan, produk, portfolio, artikel, angka statistik, visi/misi, dsb.) adalah **contoh** dan ditandai `is_dummy` / label “Contoh”. Info kontak (alamat, email, WhatsApp, jam operasional) sudah diisi data asli. Tidak ada kapasitas proyek, sertifikasi, atau pencapaian perusahaan yang diklaim — semuanya dapat diganti lewat Admin.
 
 ## Fitur
 

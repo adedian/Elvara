@@ -15,7 +15,7 @@ $latest = db_all('SELECT id, name, subject, is_read, created_at FROM contact_mes
 $drafts = (int)db_val("SELECT COUNT(*) FROM blog_posts WHERE status = 'draft'");
 $dummy = (int)db_val('SELECT (SELECT COUNT(*) FROM services WHERE is_dummy=1) + (SELECT COUNT(*) FROM products WHERE is_dummy=1) + (SELECT COUNT(*) FROM portfolios WHERE is_dummy=1) + (SELECT COUNT(*) FROM blog_posts WHERE is_dummy=1)');
 $missing = [];
-foreach (['address' => 'Alamat', 'email' => 'Email', 'phone' => 'Telepon', 'whatsapp' => 'WhatsApp'] as $k => $l) {
+foreach (['address' => 'Alamat', 'email' => 'Email', 'whatsapp' => 'WhatsApp'] as $k => $l) {
     if (setting($k) === '') {
         $missing[] = $l;
     }

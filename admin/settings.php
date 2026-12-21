@@ -16,7 +16,7 @@ $tabs = [
     'contact' => ['label' => 'Kontak', 'group' => 'contact', 'fields' => [
         'address' => ['Alamat', 'textarea', 'max' => 500, 'hint' => 'Kosongkan bila belum tersedia — website menampilkan “akan segera diperbarui”.'],
         'email' => ['Email', 'email', 'max' => 190],
-        'phone' => ['Telepon', 'phone', 'max' => 40],
+        'phone' => ['Telepon', 'phone', 'max' => 40, 'hint' => 'Opsional — disembunyikan dari website bila kosong.'],
         'whatsapp' => ['Nomor WhatsApp', 'phone', 'max' => 25, 'hint' => 'Format internasional, mis. 628xxxxxxxxxx. Tombol WhatsApp hanya muncul bila diisi.'],
         'whatsapp_message' => ['Pesan awal WhatsApp', 'textarea', 'max' => 300],
         'hours' => ['Jam Operasional', 'textarea', 'max' => 300],

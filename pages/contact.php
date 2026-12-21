@@ -115,9 +115,9 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
     <div class="contact">
       <div class="info-cards" data-stagger>
         <div class="info"><span class="ico"><?= icon('map-pin', '', 24) ?></span><div><h3>Alamat</h3><p><?= $address !== '' ? nl2br(e($address)) : $pending ?></p></div></div>
-        <div class="info"><span class="ico"><?= icon('phone', '', 24) ?></span><div><h3>Telepon</h3><p><?= $phone !== '' ? '<a href="tel:' . e(preg_replace('/[^\d+]/', '', $phone)) . '">' . e($phone) . '</a>' : $pending ?></p></div></div>
+        <?php if ($phone !== ''): ?><div class="info"><span class="ico"><?= icon('phone', '', 24) ?></span><div><h3>Telepon</h3><p><a href="tel:<?= e(preg_replace('/[^\d+]/', '', $phone)) ?>"><?= e($phone) ?></a></p></div></div><?php endif; ?>
         <div class="info"><span class="ico"><?= icon('mail', '', 24) ?></span><div><h3>Email</h3><p><?= $email !== '' ? '<a href="mailto:' . e($email) . '">' . e($email) . '</a>' : $pending ?></p></div></div>
-        <div class="info"><span class="ico"><?= icon('whatsapp', '', 24) ?></span><div><h3>WhatsApp</h3><p><?= $wa !== '' ? '<a href="' . e($wa) . '" target="_blank" rel="noopener">Chat sekarang</a>' : $pending ?></p></div></div>
+        <div class="info"><span class="ico"><?= icon('whatsapp', '', 24) ?></span><div><h3>WhatsApp</h3><p><?= $wa !== '' ? '<a href="' . e($wa) . '" target="_blank" rel="noopener">' . e(setting('whatsapp')) . '</a>' : $pending ?></p></div></div>
         <div class="info"><span class="ico"><?= icon('clock', '', 24) ?></span><div><h3>Jam Operasional</h3><p><?= $hours !== '' ? nl2br(e($hours)) : $pending ?></p></div></div>
         <div class="map-frame" data-reveal>
           <?php if ($maps !== '' && preg_match('#^https://(www\.)?(google\.[a-z.]+/maps|maps\.google\.[a-z.]+|www\.openstreetmap\.org)/#i', $maps)): ?>

@@ -66,8 +66,6 @@ $js = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/app.min.js') ? 'assets/di
 </div>
 <?php endif; ?>
 
-<script src="<?= e(asset('assets/vendor/gsap.min.js')) ?>" defer></script>
-<script src="<?= e(asset('assets/vendor/ScrollTrigger.min.js')) ?>" defer></script>
 <script src="<?= e(asset('assets/vendor/lenis.min.js')) ?>" defer></script>
 <script src="<?= e(asset($js)) ?>" defer></script>
 </body>

@@ -7,9 +7,9 @@ Website company profile **ELVARA** berbasis **PHP Native (tanpa framework) + MyS
 ## Fitur
 
 **Website publik**
-- Beranda sinematik: hero, intro perusahaan, statistik (counter animasi), layanan (grid dinamis), produk (carousel + filter), mengapa Elvara, portfolio (grid editorial + filter), blog terbaru, CTA.
+- Beranda editorial: hero foto penuh, intro perusahaan, statistik (counter), layanan (daftar dengan pratinjau foto yang mengikuti scroll), produk (carousel + filter), mengapa Elvara, portfolio (grid editorial + filter), blog terbaru, CTA.
 - Tentang Kami, Layanan (daftar + detail), Produk (pencarian, filter kategori, galeri, spesifikasi, “Tanyakan Produk” via WhatsApp/form), Portfolio (filter, detail, galeri), Blog (kategori, pencarian, artikel terkait, share), Hubungi Kami (form tersimpan ke DB), Privacy Policy, Terms & Conditions, halaman 404.
-- Animasi: smooth scroll (Lenis), GSAP + ScrollTrigger (split text, reveal, parallax ringan, counter, magnetic button), loader bermerek, transisi halaman ringan, navbar transparan → solid. Menghormati `prefers-reduced-motion`; konten tetap tampil bila JS gagal dimuat.
+- Gerak: smooth scroll (Lenis, khusus mouse/trackpad), reveal saat scroll (IntersectionObserver + CSS), parallax ringan (CSS scroll-driven, bila didukung browser), transisi antar halaman (View Transitions), navbar menyingkir saat scroll turun. Menghormati `prefers-reduced-motion`; konten tetap tampil bila JS gagal dimuat.
 - SEO: URL bersih, meta title/description per halaman, Open Graph/Twitter Card, canonical, JSON-LD, `sitemap.xml` dan `robots.txt` dinamis, HTML semantik, lazy loading.
 
 **Admin CMS** (`/admin`)
@@ -26,7 +26,7 @@ config/              Loader .env, konfigurasi, koneksi PDO
 includes/            Helper, auth, repository query, komponen UI, header/footer, CRUD engine admin
 pages/               Template halaman publik (+ sitemap.xml & robots.txt dinamis)
 admin/               Panel admin (login, dashboard, modul CRUD, pengaturan, pesan)
-assets/              css, js (+ vendor GSAP/Lenis lokal), fonts, images (brand, placeholders), dist (hasil build)
+assets/              css, js, vendor (Lenis lokal), fonts, images (brand, placeholders), dist (hasil build)
 uploads/             Media unggahan admin (konten tidak di-commit)
 database/            schema.sql (struktur) dan elvara.sql (struktur + data contoh)
 tools/               Skrip bantu CLI (build aset, reset sandi admin, generator)
@@ -120,4 +120,4 @@ Lihat ringkasan pengujian pada laporan akhir proyek. Pengecekan manual yang disa
 
 ## Lisensi
 
-Hak cipta © Elvara. Seluruh hak dilindungi. Pustaka pihak ketiga: GSAP (lisensi GreenSock “Standard No Charge”), Lenis (MIT); font Manrope & Fraunces (SIL OFL).
+Hak cipta © Elvara. Seluruh hak dilindungi. Pustaka pihak ketiga: Lenis (MIT); font Manrope (SIL OFL).

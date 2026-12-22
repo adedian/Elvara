@@ -42,25 +42,6 @@ function render_page_banner(string $title, string $eyebrow = '', string $sub = '
     <?php
 }
 
-function render_service_card(array $s, int $i = 0): void
-{
-    ?>
-<a class="svc" href="<?= e(url('layanan/' . $s['slug'])) ?>" data-reveal>
-  <div class="svc__img"><?= img_tag($s['image'], $s['title']) ?></div>
-  <?= is_dummy_label($s) ?>
-  <div class="svc__top">
-    <span class="svc__ico"><?= icon($s['icon'] ?: 'sun', '', 24) ?></span>
-    <span class="svc__no"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-  </div>
-  <div class="svc__body">
-    <h3><?= e($s['title']) ?></h3>
-    <p class="svc__desc"><?= e($s['short_description']) ?></p>
-    <span class="svc__more">Pelajari Selengkapnya <?= icon('arrow-right', '', 16) ?></span>
-  </div>
-</a>
-    <?php
-}
-
 function product_inquiry_url(array $p): string
 {
     $msg = 'Halo Elvara, saya ingin menanyakan produk: ' . $p['name'] . ' (' . abs_url('produk/' . $p['slug']) . ')';
@@ -77,17 +58,17 @@ function render_product_card(array $p, array $o = []): void
   <a class="pcard__media" href="<?= e(url('produk/' . $p['slug'])) ?>" aria-label="<?= e($p['name']) ?>">
     <?= img_tag($p['image'], $p['name'], ['w' => 800, 'h' => 600]) ?>
   </a>
-  <?php if (!empty($p['category_name'])): ?><span class="pcard__cat"><?= e($p['category_name']) ?></span><?php endif; ?>
   <?= is_dummy_label($p) ?>
   <div class="pcard__body">
+    <?php if (!empty($p['category_name'])): ?><span class="pcard__cat"><?= e($p['category_name']) ?></span><?php endif; ?>
     <h3><a href="<?= e(url('produk/' . $p['slug'])) ?>"><?= e($p['name']) ?></a></h3>
     <p class="pcard__desc"><?= e($p['short_description']) ?></p>
     <?php if ($specs): ?>
-      <ul class="chips"><?php foreach ($specs as $sp): ?><li><?= e($sp[0]) ?>: <?= e($sp[1]) ?></li><?php endforeach; ?></ul>
+      <ul class="pcard__specs"><?php foreach ($specs as $sp): ?><li><span><?= e($sp[0]) ?></span><b><?= e($sp[1]) ?></b></li><?php endforeach; ?></ul>
     <?php endif; ?>
     <div class="pcard__actions">
-      <a class="btn btn--navy btn--sm" href="<?= e(url('produk/' . $p['slug'])) ?>">Detail Produk</a>
-      <a class="btn btn--outline btn--sm" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message') ?> Tanyakan Produk</a>
+      <a class="link-arrow" href="<?= e(url('produk/' . $p['slug'])) ?>">Detail Produk <?= icon('arrow-right', '', 16) ?></a>
+      <a class="link-arrow" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message') ?> Tanyakan</a>
     </div>
   </div>
 </article>
@@ -171,7 +152,6 @@ function render_why_section(array $why, bool $withImage = true): void
         <?php if ($withImage): ?>
         <div class="why__figure img-reveal">
           <?= img_tag($why['image'], 'Tim engineering Elvara di lapangan', ['w' => 900, 'h' => 720]) ?>
-          <div class="why__badge"><span class="ico"><?= icon('leaf', '', 24) ?></span><div><strong>Berkelanjutan</strong><span>Untuk masa depan lebih bersih</span></div></div>
         </div>
         <?php endif; ?>
       </div>
@@ -206,7 +186,7 @@ function render_cta(): void
       </div>
       <p class="lead" data-reveal><?= e(setting('cta_text')) ?></p>
       <div class="cta__actions" data-reveal>
-        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>" data-magnetic>Konsultasi Sekarang <?= icon('arrow-right', '', 18) ?></a>
+        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Konsultasi Sekarang <?= icon('arrow-right', '', 18) ?></a>
         <?php if ($wa): ?><a class="btn btn--ghost-light" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', '', 18) ?> Chat WhatsApp</a><?php endif; ?>
       </div>
     </div>

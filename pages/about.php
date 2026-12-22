@@ -34,7 +34,7 @@ $commitItems = parse_lines($commit['items'], 2);
         <span class="eyebrow" data-reveal><?= e($ov['subtitle'] ?: 'Company Overview') ?></span>
         <h2 id="ov-title" class="h-1" data-split><?= e($ov['title']) ?></h2>
         <div class="prose" style="margin-top:1.6rem;color:var(--muted)" data-reveal><?= $ov['content'] ?></div>
-        <p style="margin-top:2rem" data-reveal><a class="btn btn--navy" href="<?= e(url('layanan')) ?>" data-magnetic>Jelajahi Layanan <?= icon('arrow-right', '', 18) ?></a></p>
+        <p style="margin-top:2rem" data-reveal><a class="btn btn--navy" href="<?= e(url('layanan')) ?>">Jelajahi Layanan <?= icon('arrow-right', '', 18) ?></a></p>
       </div>
     </div>
   </div>
@@ -45,7 +45,7 @@ $commitItems = parse_lines($commit['items'], 2);
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" data-reveal>Vision &amp; Mission</span>
-      <h2 id="vm-title" class="h-1" data-split>Arah yang memandu <em class="accent">setiap</em> langkah kami</h2>
+      <h2 id="vm-title" class="h-1" data-split>Arah yang memandu setiap langkah kami</h2>
     </div>
     <div class="vm">
       <div class="vm__card vm__card--vision" data-reveal="left">

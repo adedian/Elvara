@@ -37,7 +37,7 @@ $menu = [
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php if (!empty($meta['noindex'])): ?><meta name="robots" content="noindex, follow"><?php else: ?><meta name="robots" content="index, follow, max-image-preview:large"><?php endif; ?>
-<meta name="theme-color" content="#123B5D">
+<meta name="theme-color" content="#0A1C2C">
 <meta property="og:type" content="<?= e($meta['og_type'] ?? 'website') ?>">
 <meta property="og:site_name" content="<?= e($siteName) ?>">
 <meta property="og:title" content="<?= e($fullTitle) ?>">
@@ -55,9 +55,8 @@ $menu = [
 <link rel="stylesheet" href="<?= e(asset($css)) ?>">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
-try{if(sessionStorage.getItem('elvara_seen')){d.classList.add('no-loader')}}catch(e){d.classList.add('no-loader')}
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('has-anim');
-setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim');d.classList.add('no-loader')}},6000)}else{d.classList.add('no-loader')}})();
+setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000)}})();
 </script>
 <?= json_ld(array_filter([
     '@context' => 'https://schema.org', '@type' => 'Organization', 'name' => $siteName, 'url' => abs_url(),
@@ -70,14 +69,6 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim');d.clas
 </head>
 <body class="<?= e($meta['body_class'] ?? '') ?>" data-base="<?= e(BASE_PATH) ?>">
 <a class="skip-link" href="#main">Lewati ke konten utama</a>
-
-<div class="loader" aria-hidden="true">
-  <div class="loader__inner">
-    <img class="loader__logo" src="<?= e(media($logoLight, 'assets/images/brand/elvara-logo-light.png')) ?>" alt="" width="280" height="86">
-    <div class="loader__bar"><i></i></div>
-  </div>
-</div>
-<div class="page-transition" aria-hidden="true"></div>
 
 <header class="nav<?= $solid ? ' is-solid' : '' ?>" id="nav" data-solid="<?= $solid ? '1' : '0' ?>">
   <div class="container nav__inner">

@@ -130,7 +130,7 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
 
       <div class="form-card" id="form" data-reveal>
         <span class="eyebrow">Kirim Pesan</span>
-        <h2 class="h-2">Konsultasi <em class="accent">gratis</em> dengan tim kami</h2>
+        <h2 class="h-2">Konsultasi gratis dengan tim kami</h2>
         <p class="muted" style="margin-top:.7rem">Isi formulir berikut. Kolom bertanda <span style="color:#d44">*</span> wajib diisi.</p>
         <?php if (!empty($errors['_form'])): ?><div class="alert alert--error" style="margin-top:1.2rem" role="alert"><?= icon('alert', '', 20) ?><span><?= e($errors['_form']) ?></span></div><?php endif; ?>
         <form method="post" action="<?= e(url('hubungi-kami')) ?>#form" novalidate data-contact-form>
@@ -145,7 +145,7 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
             <div class="field<?= isset($errors['company']) ? ' has-error' : '' ?>"><label for="f-company">Perusahaan</label><input id="f-company" name="company" type="text" maxlength="160" autocomplete="organization" value="<?= e($val('company')) ?>"><span class="err"><?= e($errors['company'] ?? '') ?></span></div>
             <div class="field span-2<?= isset($errors['subject']) ? ' has-error' : '' ?>"><label for="f-subject">Subjek <span class="req">*</span></label><input id="f-subject" name="subject" type="text" required maxlength="200" value="<?= e($val('subject')) ?>"><span class="err"><?= e($errors['subject'] ?? '') ?></span></div>
             <div class="field span-2<?= isset($errors['message']) ? ' has-error' : '' ?>"><label for="f-message">Pesan <span class="req">*</span></label><textarea id="f-message" name="message" required maxlength="5000"><?= e($val('message')) ?></textarea><span class="err"><?= e($errors['message'] ?? '') ?></span></div>
-            <div class="span-2"><button class="btn btn--primary" type="submit" data-magnetic>Kirim Pesan <?= icon('arrow-right', '', 18) ?></button> <span class="form-note" style="margin-left:.8rem">Data Anda aman dan hanya digunakan untuk menanggapi pertanyaan Anda.</span></div>
+            <div class="span-2"><button class="btn btn--primary" type="submit">Kirim Pesan <?= icon('arrow-right', '', 18) ?></button> <span class="form-note" style="margin-left:.8rem">Data Anda aman dan hanya digunakan untuk menanggapi pertanyaan Anda.</span></div>
           </div>
         </form>
       </div>

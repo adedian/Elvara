@@ -107,7 +107,7 @@ page_meta([
     'schema' => [['@context' => 'https://schema.org', '@type' => 'ContactPage', 'name' => 'Hubungi Elvara', 'url' => abs_url('hubungi-kami')]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Hubungi Kami', 'Contact', 'Ceritakan kebutuhan energi Anda. Tim kami akan merespons secepatnya.', setting('banner_contact'), [['Beranda', url()], ['Hubungi Kami', null]]);
+render_page_banner('Hubungi Kami', 'Kontak', 'Ceritakan kebutuhan energi Anda, tim kami akan segera membalas.', setting('banner_contact'), [['Beranda', url()], ['Hubungi Kami', null]]);
 $pending = '<span class="pending">Akan segera diperbarui</span>';
 ?>
 <section class="section">
@@ -118,7 +118,7 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
         <?php if ($phone !== ''): ?><div class="info"><span class="ico"><?= icon('phone', '', 24) ?></span><div><h3>Telepon</h3><p><a href="tel:<?= e(preg_replace('/[^\d+]/', '', $phone)) ?>"><?= e($phone) ?></a></p></div></div><?php endif; ?>
         <div class="info"><span class="ico"><?= icon('mail', '', 24) ?></span><div><h3>Email</h3><p><?= $email !== '' ? '<a href="mailto:' . e($email) . '">' . e($email) . '</a>' : $pending ?></p></div></div>
         <div class="info"><span class="ico"><?= icon('whatsapp', '', 24) ?></span><div><h3>WhatsApp</h3><p><?= $wa !== '' ? '<a href="' . e($wa) . '" target="_blank" rel="noopener">' . e(setting('whatsapp')) . '</a>' : $pending ?></p></div></div>
-        <div class="info"><span class="ico"><?= icon('clock', '', 24) ?></span><div><h3>Jam Operasional</h3><p><?= $hours !== '' ? nl2br(e($hours)) : $pending ?></p></div></div>
+        <div class="info"><span class="ico"><?= icon('clock', '', 24) ?></span><div><h3>Jam operasional</h3><p><?= $hours !== '' ? nl2br(e($hours)) : $pending ?></p></div></div>
         <div class="map-frame" data-reveal>
           <?php if ($maps !== '' && preg_match('#^https://(www\.)?(google\.[a-z.]+/maps|maps\.google\.[a-z.]+|www\.openstreetmap\.org)/#i', $maps)): ?>
             <iframe src="<?= e($maps) ?>" title="Lokasi <?= e(setting('site_name', 'Elvara')) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -129,9 +129,9 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
       </div>
 
       <div class="form-card" id="form" data-reveal>
-        <span class="eyebrow">Kirim Pesan</span>
+        <span class="eyebrow">Kirim pesan</span>
         <h2 class="h-2">Konsultasi gratis dengan tim kami</h2>
-        <p class="muted" style="margin-top:.7rem">Isi formulir berikut. Kolom bertanda <span style="color:#d44">*</span> wajib diisi.</p>
+        <p class="muted" style="margin-top:.7rem">Isi formulir di bawah ini. Kolom bertanda <span style="color:#d44">*</span> wajib diisi.</p>
         <?php if (!empty($errors['_form'])): ?><div class="alert alert--error" style="margin-top:1.2rem" role="alert"><?= icon('alert', '', 20) ?><span><?= e($errors['_form']) ?></span></div><?php endif; ?>
         <form method="post" action="<?= e(url('hubungi-kami')) ?>#form" novalidate data-contact-form>
           <?= csrf_field() ?>
@@ -141,11 +141,11 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
           <div class="form-grid form-grid--2">
             <div class="field<?= isset($errors['name']) ? ' has-error' : '' ?>"><label for="f-name">Nama <span class="req">*</span></label><input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" value="<?= e($val('name')) ?>"><span class="err"><?= e($errors['name'] ?? '') ?></span></div>
             <div class="field<?= isset($errors['email']) ? ' has-error' : '' ?>"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required maxlength="190" autocomplete="email" value="<?= e($val('email')) ?>"><span class="err"><?= e($errors['email'] ?? '') ?></span></div>
-            <div class="field<?= isset($errors['phone']) ? ' has-error' : '' ?>"><label for="f-phone">Nomor Telepon</label><input id="f-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" value="<?= e($val('phone')) ?>"><span class="err"><?= e($errors['phone'] ?? '') ?></span></div>
+            <div class="field<?= isset($errors['phone']) ? ' has-error' : '' ?>"><label for="f-phone">Nomor telepon</label><input id="f-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" value="<?= e($val('phone')) ?>"><span class="err"><?= e($errors['phone'] ?? '') ?></span></div>
             <div class="field<?= isset($errors['company']) ? ' has-error' : '' ?>"><label for="f-company">Perusahaan</label><input id="f-company" name="company" type="text" maxlength="160" autocomplete="organization" value="<?= e($val('company')) ?>"><span class="err"><?= e($errors['company'] ?? '') ?></span></div>
             <div class="field span-2<?= isset($errors['subject']) ? ' has-error' : '' ?>"><label for="f-subject">Subjek <span class="req">*</span></label><input id="f-subject" name="subject" type="text" required maxlength="200" value="<?= e($val('subject')) ?>"><span class="err"><?= e($errors['subject'] ?? '') ?></span></div>
             <div class="field span-2<?= isset($errors['message']) ? ' has-error' : '' ?>"><label for="f-message">Pesan <span class="req">*</span></label><textarea id="f-message" name="message" required maxlength="5000"><?= e($val('message')) ?></textarea><span class="err"><?= e($errors['message'] ?? '') ?></span></div>
-            <div class="span-2"><button class="btn btn--primary" type="submit">Kirim Pesan <?= icon('arrow-right', '', 18) ?></button> <span class="form-note" style="margin-left:.8rem">Data Anda aman dan hanya digunakan untuk menanggapi pertanyaan Anda.</span></div>
+            <div class="span-2"><button class="btn btn--primary" type="submit">Kirim pesan <?= icon('arrow-right', '', 18) ?></button> <span class="form-note" style="margin-left:.8rem">Data Anda hanya kami gunakan untuk membalas pesan ini.</span></div>
           </div>
         </form>
       </div>

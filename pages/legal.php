@@ -6,7 +6,7 @@ require ELVARA_ROOT . '/includes/header.php';
 <section class="section" style="padding-top:calc(var(--nav-h) + 3.5rem)">
   <div class="container">
     <div class="legal">
-      <span class="eyebrow">Legal</span>
+      <span class="eyebrow">Informasi Hukum</span>
       <h1 class="h-1" style="margin-bottom:2rem"><?= e($title) ?></h1>
       <div class="prose"><?= setting($key) ?: '<p>Konten akan segera diperbarui.</p>' ?></div>
     </div>

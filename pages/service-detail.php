@@ -42,7 +42,7 @@ $wa = wa_link('Halo Elvara, saya ingin berkonsultasi mengenai layanan: ' . $s['t
         <?php endif; ?>
 
         <?php if ($steps): ?>
-          <h2 class="h-3" data-reveal>Proses Pengerjaan</h2>
+          <h2 class="h-3" data-reveal>Proses pengerjaan</h2>
           <ol class="steps" data-stagger>
             <?php foreach ($steps as $st): ?><li><div><strong><?= e($st[0]) ?></strong><?php if ($st[1] !== ''): ?><span><?= e($st[1]) ?></span><?php endif; ?></div></li><?php endforeach; ?>
           </ol>
@@ -52,12 +52,12 @@ $wa = wa_link('Halo Elvara, saya ingin berkonsultasi mengenai layanan: ' . $s['t
       <aside class="detail__aside" aria-label="Informasi tambahan">
         <div class="aside-card aside-card--cta" data-reveal>
           <h3>Diskusikan kebutuhan Anda</h3>
-          <p>Tim kami siap membantu menentukan solusi yang paling sesuai untuk Anda.</p>
-          <a class="btn btn--primary btn--block" href="<?= e(url('hubungi-kami?layanan=' . urlencode($s['slug']))) ?>">Konsultasi Sekarang <?= icon('arrow-right', '', 18) ?></a>
+          <p>Ceritakan kebutuhan Anda, tim kami bantu carikan solusi yang paling pas.</p>
+          <a class="btn btn--primary btn--block" href="<?= e(url('hubungi-kami?layanan=' . urlencode($s['slug']))) ?>">Konsultasi sekarang <?= icon('arrow-right', '', 18) ?></a>
           <?php if ($wa): ?><a class="btn btn--ghost-light btn--block" style="margin-top:.7rem" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', '', 18) ?> WhatsApp</a><?php endif; ?>
         </div>
         <div class="aside-card" data-reveal>
-          <h3>Layanan Lainnya</h3>
+          <h3>Layanan lainnya</h3>
           <ul class="aside-list">
             <?php foreach ($others as $o): ?><li><a href="<?= e(url('layanan/' . $o['slug'])) ?>"><span><?= e($o['title']) ?></span><?= icon('arrow-right') ?></a></li><?php endforeach; ?>
           </ul>

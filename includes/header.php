@@ -25,7 +25,7 @@ $menu = [
     ['key' => 'services', 'label' => 'Layanan', 'href' => 'layanan', 'dd' => 'services'],
     ['key' => 'products', 'label' => 'Produk', 'href' => 'produk', 'dd' => 'products'],
     ['key' => 'contact', 'label' => 'Hubungi Kami', 'href' => 'hubungi-kami'],
-    ['key' => 'portfolio', 'label' => 'Portfolio', 'href' => 'portfolio'],
+    ['key' => 'portfolio', 'label' => 'Portofolio', 'href' => 'portfolio'],
     ['key' => 'blog', 'label' => 'Blog', 'href' => 'blog'],
 ];
 ?>
@@ -96,7 +96,7 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
       </ul>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm nav__cta" href="<?= e(url('hubungi-kami')) ?>">Konsultasi Sekarang <?= icon('arrow-right', '', 16) ?></a>
+      <a class="btn btn--primary btn--sm nav__cta" href="<?= e(url('hubungi-kami')) ?>">Konsultasi sekarang <?= icon('arrow-right', '', 16) ?></a>
       <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -117,7 +117,7 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
     <?php endforeach; ?>
   </ul>
   <div class="mnav__foot">
-    <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Konsultasi Sekarang <?= icon('arrow-right', '', 18) ?></a>
+    <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Konsultasi sekarang <?= icon('arrow-right', '', 18) ?></a>
     <?php render_socials(); ?>
   </div>
 </div>

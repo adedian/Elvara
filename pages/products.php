@@ -21,7 +21,7 @@ page_meta([
     'noindex' => $q !== '' || $pg['page'] > 1,
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Katalog Produk', 'Produk', 'Perangkat dan komponen tenaga surya yang kami rekomendasikan. Hubungi kami untuk informasi dan penawaran.', setting('banner_products'), [['Beranda', url()], ['Produk', null]]);
+render_page_banner('Katalog Produk', 'Produk', 'Perangkat dan komponen tenaga surya pilihan kami. Hubungi kami untuk informasi dan penawaran.', setting('banner_products'), [['Beranda', url()], ['Produk', null]]);
 ?>
 <section class="section">
   <div class="container">

@@ -26,7 +26,7 @@ $js = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/app.min.js') ? 'assets/di
         <li><a href="<?= e(url('layanan')) ?>">Layanan</a></li>
         <li><a href="<?= e(url('produk')) ?>">Produk</a></li>
         <li><a href="<?= e(url('hubungi-kami')) ?>">Hubungi Kami</a></li>
-        <li><a href="<?= e(url('portfolio')) ?>">Portfolio</a></li>
+        <li><a href="<?= e(url('portfolio')) ?>">Portofolio</a></li>
         <li><a href="<?= e(url('blog')) ?>">Blog</a></li>
       </ul>
     </div>
@@ -49,8 +49,8 @@ $js = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/app.min.js') ? 'assets/di
   <div class="container footer__bottom">
     <p><?= e($copy) ?></p>
     <ul class="footer__legal">
-      <li><a href="<?= e(url('privacy-policy')) ?>">Privacy Policy</a></li>
-      <li><a href="<?= e(url('terms-conditions')) ?>">Terms &amp; Conditions</a></li>
+      <li><a href="<?= e(url('privacy-policy')) ?>">Kebijakan Privasi</a></li>
+      <li><a href="<?= e(url('terms-conditions')) ?>">Syarat &amp; Ketentuan</a></li>
     </ul>
   </div>
 </footer>

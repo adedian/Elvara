@@ -21,7 +21,7 @@ page_meta([
     'noindex' => $q !== '' || $pg['page'] > 1,
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Blog & Wawasan', 'Latest Insights', 'Artikel, panduan, dan kabar terbaru seputar energi terbarukan.', setting('banner_blog'), [['Beranda', url()], ['Blog', null]]);
+render_page_banner('Blog & Wawasan', 'Artikel', 'Artikel, panduan, dan kabar terbaru seputar energi terbarukan.', setting('banner_blog'), [['Beranda', url()], ['Blog', null]]);
 ?>
 <section class="section">
   <div class="container">

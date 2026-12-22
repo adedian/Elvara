@@ -48,9 +48,9 @@ switch ($first) {
     case 'hubungi-kami':
         render_page('contact');
     case 'privacy-policy':
-        render_page('legal', ['key' => 'privacy_policy', 'title' => 'Privacy Policy']);
+        render_page('legal', ['key' => 'privacy_policy', 'title' => 'Kebijakan Privasi']);
     case 'terms-conditions':
-        render_page('legal', ['key' => 'terms_conditions', 'title' => 'Terms & Conditions']);
+        render_page('legal', ['key' => 'terms_conditions', 'title' => 'Syarat & Ketentuan']);
     case 'sitemap.xml':
         render_page('sitemap');
     case 'robots.txt':

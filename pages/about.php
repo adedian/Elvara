@@ -16,7 +16,7 @@ page_meta([
     ]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Tentang Elvara', 'Tentang Kami', 'Mitra energi terbarukan yang berfokus pada solusi tenaga surya yang terencana, terukur, dan berkelanjutan.', setting('banner_about'), [['Beranda', url()], ['Tentang Kami', null]]);
+render_page_banner('Tentang Elvara', 'Tentang Kami', 'Kenali siapa kami, apa yang kami kerjakan, dan bagaimana kami bekerja.', setting('banner_about'), [['Beranda', url()], ['Tentang Kami', null]]);
 $valueItems = parse_lines($values['items'], 3);
 $missionItems = parse_lines($mission['items'], 2);
 $commitItems = parse_lines($commit['items'], 2);
@@ -31,10 +31,10 @@ $commitItems = parse_lines($commit['items'], 2);
         <div class="overview__tag" data-reveal="zoom">Energi bersih, dirancang untuk bertahan lama.</div>
       </div>
       <div>
-        <span class="eyebrow" data-reveal><?= e($ov['subtitle'] ?: 'Company Overview') ?></span>
+        <span class="eyebrow" data-reveal><?= e($ov['subtitle'] ?: 'Profil Perusahaan') ?></span>
         <h2 id="ov-title" class="h-1" data-split><?= e($ov['title']) ?></h2>
         <div class="prose" style="margin-top:1.6rem;color:var(--muted)" data-reveal><?= $ov['content'] ?></div>
-        <p style="margin-top:2rem" data-reveal><a class="btn btn--navy" href="<?= e(url('layanan')) ?>">Jelajahi Layanan <?= icon('arrow-right', '', 18) ?></a></p>
+        <p style="margin-top:2rem" data-reveal><a class="btn btn--navy" href="<?= e(url('layanan')) ?>">Jelajahi layanan <?= icon('arrow-right', '', 18) ?></a></p>
       </div>
     </div>
   </div>
@@ -44,8 +44,8 @@ $commitItems = parse_lines($commit['items'], 2);
 <section class="section section--soft" aria-labelledby="vm-title">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow" data-reveal>Vision &amp; Mission</span>
-      <h2 id="vm-title" class="h-1" data-split>Arah yang memandu setiap langkah kami</h2>
+      <span class="eyebrow" data-reveal>Visi &amp; Misi</span>
+      <h2 id="vm-title" class="h-1" data-split>Arah yang kami tuju</h2>
     </div>
     <div class="vm">
       <div class="vm__card vm__card--vision" data-reveal="left">
@@ -67,7 +67,7 @@ $commitItems = parse_lines($commit['items'], 2);
 <section class="section" aria-labelledby="val-title">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow" data-reveal><?= e($values['subtitle'] ?: 'Core Values') ?></span>
+      <span class="eyebrow" data-reveal><?= e($values['subtitle'] ?: 'Nilai Kami') ?></span>
       <h2 id="val-title" class="h-1" data-split><?= e($values['title']) ?></h2>
       <p class="lead" data-reveal><?= e($values['content']) ?></p>
     </div>
@@ -91,7 +91,7 @@ $commitItems = parse_lines($commit['items'], 2);
   <div class="container">
     <div class="commitment__grid on-dark">
       <div>
-        <span class="eyebrow" data-reveal><?= e($commit['subtitle'] ?: 'Company Commitment') ?></span>
+        <span class="eyebrow" data-reveal><?= e($commit['subtitle'] ?: 'Komitmen Kami') ?></span>
         <h2 id="cm-title" class="h-1" data-split><?= e($commit['title']) ?></h2>
         <div class="prose" style="margin-top:1.4rem;color:rgba(255,255,255,.8)" data-reveal><?= $commit['content'] ?></div>
       </div>

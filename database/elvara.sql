@@ -282,7 +282,7 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 ('youtube','','social'),
 ('twitter','','social'),
 ('tiktok','','social'),
-('footer_description','Elvara menghadirkan solusi energi terbarukan yang inovatif dan andal untuk masa depan yang lebih bersih, cerdas, dan berkelanjutan.','footer'),
+('footer_description','Elvara membantu rumah, bisnis, dan industri beralih ke energi surya dengan solusi yang andal, bersih, dan sesuai kebutuhan.','footer'),
 ('copyright_text','','footer'),
 ('privacy_policy','<p><em>Catatan: ini adalah templat awal. Mohon tinjau dan sesuaikan bersama penasihat hukum sebelum dipublikasikan secara resmi.</em></p>
 <h2>1. Informasi yang Kami Kumpulkan</h2>
@@ -308,12 +308,12 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 <p>Syarat dan ketentuan ini tunduk pada hukum yang berlaku di wilayah operasional perusahaan.</p>','footer'),
 ('hero_eyebrow','Renewable Energy Solution','home'),
 ('hero_headline','Powering a Sustainable Future','home'),
-('hero_subheadline','Delivering innovative renewable energy solutions for a smarter, cleaner, and more sustainable tomorrow.','home'),
-('hero_cta_primary','Konsultasi Sekarang','home'),
-('hero_cta_secondary','Jelajahi Solusi Kami','home'),
+('hero_subheadline','Solusi tenaga surya yang dirancang sesuai kebutuhan Anda, agar rumah, bisnis, dan industri lebih hemat energi dan ramah lingkungan.','home'),
+('hero_cta_primary','Konsultasi sekarang','home'),
+('hero_cta_secondary','Jelajahi solusi kami','home'),
 ('hero_image','assets/images/placeholders/hero-solar-farm.svg','home'),
-('cta_headline','Let''s Build a Sustainable Future Together.','home'),
-('cta_text','Diskusikan kebutuhan energi Anda bersama tim Elvara. Kami siap membantu merancang solusi tenaga surya yang tepat untuk rumah, bisnis, dan industri.','home'),
+('cta_headline','Mari wujudkan masa depan yang lebih berkelanjutan.','home'),
+('cta_text','Ceritakan kebutuhan energi Anda. Tim Elvara siap membantu merancang solusi tenaga surya yang pas untuk rumah, bisnis, maupun industri.','home'),
 ('cta_image','assets/images/placeholders/cta-bg.svg','home'),
 ('stats_is_placeholder','1','home'),
 ('show_dummy_labels','1','home'),
@@ -328,33 +328,33 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 ('og_image','assets/images/brand/og-default.jpg','seo');
 
 INSERT INTO `company_profile` (`section_key`,`title`,`subtitle`,`content`,`image`,`image_secondary`,`items`) VALUES
-('home_intro','Energi bersih yang dirancang untuk bertahan lama','Tentang Elvara','<p>Elvara adalah penyedia solusi energi terbarukan yang berfokus pada sistem tenaga surya. Kami mendampingi pelanggan mulai dari analisis kebutuhan, perancangan, pengadaan, instalasi, hingga pemeliharaan, agar setiap sistem bekerja andal dan memberi manfaat jangka panjang.</p><p>Dengan pendekatan engineering yang terukur dan komunikasi yang transparan, kami membantu rumah tangga, bisnis, dan industri melangkah ke energi yang lebih bersih dan efisien.</p>','assets/images/placeholders/about-rooftop.svg','assets/images/placeholders/about-farm.svg','Perencanaan Terukur | Setiap sistem dirancang berdasarkan analisis kebutuhan energi dan kondisi lokasi. | target
-Kualitas Terjaga | Pemilihan komponen dan pekerjaan instalasi mengikuti standar teknis yang disepakati. | shield
-Dukungan Berkelanjutan | Pemeliharaan dan monitoring untuk menjaga performa sistem dalam jangka panjang. | wrench'),
-('about_overview','Mitra energi terbarukan dengan fokus pada solusi tenaga surya','Company Overview','<p>Elvara hadir untuk mempercepat adopsi energi terbarukan melalui solusi yang praktis, terukur, dan dapat dipertanggungjawabkan. Kami memadukan pemahaman teknis, perencanaan yang matang, dan pelaksanaan di lapangan yang rapi.</p><p>Layanan kami mencakup sistem Solar PV, on-grid, off-grid, hybrid, penyimpanan energi, hingga konsultasi dan dukungan teknis. Setiap proyek diperlakukan unik: kami mulai dari memahami kebutuhan Anda, bukan dari produk yang tersedia.</p><p><em>Catatan admin: teks ini adalah contoh. Silakan ubah melalui menu Tentang Kami.</em></p>','assets/images/placeholders/about-engineering.svg','assets/images/placeholders/about-farm.svg',''),
-('vision','Visi','','Menjadi mitra tepercaya dalam transisi energi bersih melalui solusi energi terbarukan yang inovatif, andal, dan berdampak berkelanjutan.',NULL,NULL,''),
-('mission','Misi','','',NULL,NULL,'Solusi yang Tepat Guna | Merancang sistem energi terbarukan yang sesuai kebutuhan dan kondisi pelanggan.
-Engineering Berkualitas | Menerapkan standar teknis yang baik pada setiap tahap perencanaan hingga pelaksanaan.
-Dampak Berkelanjutan | Mendorong penggunaan energi bersih yang berkontribusi pada lingkungan dan efisiensi biaya.
-Hubungan Jangka Panjang | Membangun kepercayaan melalui komunikasi terbuka dan dukungan purna instalasi.'),
-('core_values','Nilai-Nilai Inti','Core Values','Prinsip yang memandu cara kami bekerja bersama pelanggan dan mitra.',NULL,NULL,'Integritas | Jujur dalam rekomendasi, transparan dalam proses, dan konsisten pada komitmen. | shield
-Inovasi | Terus mencari pendekatan dan teknologi yang meningkatkan efisiensi dan performa. | zap
-Kualitas | Mengutamakan ketelitian pada desain, material, dan pelaksanaan. | award
-Keberlanjutan | Memilih solusi yang baik bagi pelanggan hari ini dan lingkungan di masa depan. | leaf
-Kolaborasi | Bekerja berdampingan dengan pelanggan dan mitra untuk hasil terbaik. | users'),
-('commitment','Komitmen kami dalam setiap proyek','Company Commitment','<p>Kami berkomitmen menghadirkan sistem energi terbarukan yang aman, efisien, dan dapat diandalkan, serta mendampingi pelanggan di setiap tahap perjalanannya.</p>','assets/images/placeholders/banner-farm-dusk.svg',NULL,'Keselamatan Kerja | Mengutamakan keselamatan dalam setiap pekerjaan lapangan.
-Transparansi | Informasi yang jelas mengenai lingkup, proses, dan hasil pekerjaan.
-Ketepatan Komunikasi | Pembaruan progres yang terbuka kepada pelanggan.
-Tanggung Jawab Lingkungan | Pemilihan solusi dan praktik kerja yang peduli lingkungan.'),
-('why_elvara','Mengapa memilih Elvara','Why Elvara','Lima alasan mengapa pelanggan mempercayakan kebutuhan energi terbarukan mereka kepada kami.','assets/images/placeholders/about-engineering.svg',NULL,'Innovative Solutions | Pendekatan desain modern yang memanfaatkan teknologi surya dan penyimpanan energi terkini. | zap
-Professional Engineering | Perancangan dan pelaksanaan oleh tim yang memahami aspek teknis dan keselamatan kelistrikan. | compass
-Quality & Reliability | Fokus pada komponen, instalasi, dan pengujian yang menjaga sistem tetap andal. | shield
-Sustainable Impact | Setiap sistem dirancang untuk mengurangi jejak karbon dan biaya energi jangka panjang. | leaf
-Integrated Energy Solutions | Dari konsultasi, EPC, hingga pemeliharaan dalam satu mitra terintegrasi. | layers'),
-('stats','Elvara dalam angka','Company Highlights','',NULL,NULL,'Total Project | 150 | +
-Installed Capacity | 25 | MWp
-Client Satisfaction | 98 | %
-Renewable Energy Solutions | 8 | ');
+('home_intro','Energi bersih yang dirancang untuk bertahan lama','Tentang Elvara','<p>Elvara berfokus pada solusi tenaga surya. Kami mendampingi Anda sejak memetakan kebutuhan, merancang sistem, hingga memasang dan merawatnya, supaya sistem bekerja andal dan manfaatnya terasa dalam jangka panjang.</p><p>Perhitungan kami terukur dan penjelasannya terbuka, sehingga rumah tangga, bisnis, dan industri bisa beralih ke energi yang lebih bersih dan hemat dengan yakin.</p>','assets/images/placeholders/about-rooftop.svg','assets/images/placeholders/about-farm.svg','Perencanaan terukur | Sistem dirancang berdasarkan kebutuhan energi dan kondisi lokasi Anda. | target
+Kualitas terjaga | Komponen dipilih dengan cermat dan dipasang sesuai standar teknis yang disepakati. | shield
+Dukungan berkelanjutan | Pemantauan dan perawatan menjaga performa sistem dari tahun ke tahun. | wrench'),
+('about_overview','Mitra Anda untuk beralih ke tenaga surya','Profil Perusahaan','<p>Kami ingin peralihan ke energi terbarukan terasa mudah dan masuk akal. Karena itu, kami memadukan pemahaman teknis, perencanaan yang matang, dan pekerjaan lapangan yang rapi.</p><p>Layanan kami mencakup sistem on-grid, off-grid, dan hybrid, penyimpanan energi, hingga konsultasi dan dukungan teknis. Setiap proyek berbeda, jadi kami selalu mulai dari kebutuhan Anda, bukan dari produk yang kami punya.</p>','assets/images/placeholders/about-engineering.svg','assets/images/placeholders/about-farm.svg',''),
+('vision','Visi','','Menjadi mitra tepercaya dalam transisi menuju energi bersih, lewat solusi yang inovatif, andal, dan berdampak nyata.',NULL,NULL,''),
+('mission','Misi','','',NULL,NULL,'Solusi tepat guna | Merancang sistem yang sesuai dengan kebutuhan dan kondisi setiap pelanggan.
+Rekayasa berkualitas | Menerapkan standar teknis yang baik, dari perencanaan hingga pelaksanaan.
+Dampak berkelanjutan | Mendorong pemakaian energi bersih yang baik bagi lingkungan sekaligus hemat biaya.
+Hubungan jangka panjang | Membangun kepercayaan lewat komunikasi terbuka dan dukungan setelah pemasangan.'),
+('core_values','Nilai yang kami pegang','Nilai Kami','Prinsip yang kami bawa setiap kali bekerja bersama pelanggan dan mitra.',NULL,NULL,'Integritas | Rekomendasi yang jujur, proses yang terbuka, dan komitmen yang ditepati. | shield
+Inovasi | Terus mencari teknologi dan cara kerja yang membuat sistem lebih efisien. | zap
+Kualitas | Teliti dalam desain, pemilihan material, hingga pemasangan. | award
+Keberlanjutan | Memilih solusi yang baik untuk Anda hari ini dan untuk lingkungan di masa depan. | leaf
+Kolaborasi | Bekerja berdampingan dengan pelanggan dan mitra demi hasil terbaik. | users'),
+('commitment','Yang kami jaga di setiap proyek','Komitmen Kami','<p>Kami ingin setiap sistem yang kami pasang aman, efisien, dan bisa diandalkan. Anda pun kami dampingi di setiap tahapnya.</p>','assets/images/placeholders/banner-farm-dusk.svg',NULL,'Keselamatan kerja | Keselamatan diutamakan di setiap pekerjaan lapangan.
+Transparansi | Lingkup, proses, dan hasil pekerjaan dijelaskan dengan gamblang.
+Komunikasi tepat waktu | Anda selalu tahu perkembangan proyek.
+Peduli lingkungan | Solusi dan cara kerja dipilih dengan memperhatikan dampaknya.'),
+('why_elvara','Mengapa memilih Elvara','Keunggulan Kami','Lima hal yang membuat Anda bisa memercayakan kebutuhan energi kepada kami.','assets/images/placeholders/about-engineering.svg',NULL,'Solusi inovatif | Desain modern yang memanfaatkan teknologi surya dan penyimpanan energi terkini. | zap
+Rekayasa profesional | Dikerjakan oleh tim yang paham aspek teknis dan keselamatan kelistrikan. | compass
+Mutu dan keandalan | Komponen, pemasangan, dan pengujian kami jaga agar sistem tetap andal. | shield
+Ramah lingkungan | Setiap sistem dirancang untuk menekan emisi karbon dan biaya energi. | leaf
+Layanan terpadu | Konsultasi, EPC, hingga perawatan ditangani satu mitra. | layers'),
+('stats','Elvara dalam angka','Sorotan','',NULL,NULL,'Total proyek | 150 | +
+Kapasitas terpasang | 25 | MWp
+Kepuasan klien | 98 | %
+Solusi energi terbarukan | 8 | ');
 
 INSERT INTO `service_categories` (`name`,`slug`,`sort_order`) VALUES
 ('Sistem Tenaga Surya','sistem-tenaga-surya',1),
@@ -363,7 +363,7 @@ INSERT INTO `service_categories` (`name`,`slug`,`sort_order`) VALUES
 ('Konsultasi & Dukungan','konsultasi-dukungan',4);
 
 INSERT INTO `services` (`category_id`,`title`,`slug`,`icon`,`short_description`,`description`,`image`,`benefits`,`process`,`seo_title`,`seo_description`,`sort_order`,`is_active`,`is_dummy`) VALUES
-(1,'Solar PV System','solar-pv-system','sun','Perancangan dan pemasangan sistem fotovoltaik untuk rumah, bisnis, dan industri dengan konfigurasi yang disesuaikan kebutuhan energi dan karakter lokasi.','<p>Sistem Solar PV mengubah cahaya matahari menjadi listrik melalui modul surya, inverter, dan sistem proteksi yang terintegrasi. Elvara membantu Anda menentukan kapasitas, tata letak, serta komponen yang sesuai dengan profil beban dan kondisi atap atau lahan.</p><p>Setiap proyek dimulai dari survei dan analisis kebutuhan, dilanjutkan desain teknis, pemasangan, hingga uji fungsi sebelum sistem diserahterimakan.</p>','assets/images/placeholders/service-solar-pv.svg','Desain disesuaikan dengan profil konsumsi energi
+(1,'Solar PV System','solar-pv-system','sun','Pemasangan panel surya untuk rumah, bisnis, dan industri, dirancang sesuai kebutuhan energi dan kondisi lokasi Anda.','<p>Sistem Solar PV mengubah cahaya matahari menjadi listrik melalui modul surya, inverter, dan sistem proteksi yang terintegrasi. Elvara membantu Anda menentukan kapasitas, tata letak, serta komponen yang sesuai dengan profil beban dan kondisi atap atau lahan.</p><p>Setiap proyek dimulai dari survei dan analisis kebutuhan, dilanjutkan desain teknis, pemasangan, hingga uji fungsi sebelum sistem diserahterimakan.</p>','assets/images/placeholders/service-solar-pv.svg','Desain disesuaikan dengan profil konsumsi energi
 Pemilihan komponen sesuai kebutuhan dan anggaran
 Instalasi rapi dengan proteksi kelistrikan yang memadai
 Pemantauan produksi energi untuk transparansi performa
@@ -372,7 +372,7 @@ Desain & Penawaran | Perencanaan teknis serta rincian lingkup pekerjaan.
 Pelaksanaan | Pengadaan dan instalasi oleh tim yang berpengalaman.
 Uji & Serah Terima | Pengujian fungsi dan penyerahan sistem beserta panduan.
 Dukungan Purna Instalasi | Monitoring dan bantuan teknis berkelanjutan.',NULL,NULL,1,1,1),
-(2,'Engineering, Procurement & Construction (EPC)','engineering-procurement-construction-epc','compass','Layanan terintegrasi dari rekayasa, pengadaan, hingga konstruksi proyek PLTS dalam satu tanggung jawab pelaksanaan.','<p>Melalui skema EPC, Elvara menangani seluruh rangkaian proyek: studi teknis dan desain rekayasa, pengadaan material dan peralatan, hingga konstruksi dan commissioning. Pelanggan memiliki satu mitra yang bertanggung jawab atas keseluruhan hasil.</p><p>Pendekatan ini membantu menjaga kualitas, jadwal, dan koordinasi antar disiplin pekerjaan tetap terkendali.</p>','assets/images/placeholders/service-epc.svg','Satu mitra untuk seluruh tahapan proyek
+(2,'Engineering, Procurement & Construction (EPC)','engineering-procurement-construction-epc','compass','Rekayasa, pengadaan, hingga konstruksi proyek PLTS, ditangani satu tim dari awal sampai selesai.','<p>Melalui skema EPC, Elvara menangani seluruh rangkaian proyek: studi teknis dan desain rekayasa, pengadaan material dan peralatan, hingga konstruksi dan commissioning. Pelanggan memiliki satu mitra yang bertanggung jawab atas keseluruhan hasil.</p><p>Pendekatan ini membantu menjaga kualitas, jadwal, dan koordinasi antar disiplin pekerjaan tetap terkendali.</p>','assets/images/placeholders/service-epc.svg','Satu mitra untuk seluruh tahapan proyek
 Koordinasi desain, pengadaan, dan konstruksi yang terpadu
 Kontrol kualitas dan jadwal yang lebih terukur
 Dokumentasi teknis yang lengkap
@@ -381,7 +381,7 @@ Detail Engineering | Gambar kerja, perhitungan, dan spesifikasi teknis.
 Procurement | Pengadaan material dan peralatan sesuai spesifikasi.
 Konstruksi | Pelaksanaan pekerjaan sipil, mekanikal, dan kelistrikan.
 Commissioning & Handover | Pengujian, uji kinerja, dan serah terima proyek.',NULL,NULL,2,1,1),
-(1,'On-Grid Solar System','on-grid-solar-system','grid','Sistem tenaga surya yang terhubung dengan jaringan listrik untuk menekan biaya energi tanpa memerlukan baterai.','<p>Sistem on-grid bekerja berdampingan dengan jaringan listrik. Listrik dari panel surya dipakai langsung oleh beban, sementara kekurangan daya tetap dipenuhi dari jaringan. Konfigurasi ini sederhana, efisien, dan umum digunakan untuk bangunan komersial maupun rumah tinggal.</p><p>Elvara membantu menyesuaikan desain dengan ketentuan interkoneksi yang berlaku di wilayah Anda.</p>','assets/images/placeholders/service-on-grid.svg','Biaya awal relatif lebih ringan karena tanpa baterai
+(1,'On-Grid Solar System','on-grid-solar-system','grid','Panel surya yang tersambung ke jaringan listrik untuk menekan tagihan, tanpa perlu baterai.','<p>Sistem on-grid bekerja berdampingan dengan jaringan listrik. Listrik dari panel surya dipakai langsung oleh beban, sementara kekurangan daya tetap dipenuhi dari jaringan. Konfigurasi ini sederhana, efisien, dan umum digunakan untuk bangunan komersial maupun rumah tinggal.</p><p>Elvara membantu menyesuaikan desain dengan ketentuan interkoneksi yang berlaku di wilayah Anda.</p>','assets/images/placeholders/service-on-grid.svg','Biaya awal relatif lebih ringan karena tanpa baterai
 Operasional sederhana dan perawatan minimal
 Memaksimalkan pemanfaatan energi siang hari
 Cocok untuk atap bangunan komersial dan residensial
@@ -390,7 +390,7 @@ Desain & Penawaran | Perencanaan teknis serta rincian lingkup pekerjaan.
 Pelaksanaan | Pengadaan dan instalasi oleh tim yang berpengalaman.
 Uji & Serah Terima | Pengujian fungsi dan penyerahan sistem beserta panduan.
 Dukungan Purna Instalasi | Monitoring dan bantuan teknis berkelanjutan.',NULL,NULL,3,1,1),
-(1,'Off-Grid Solar System','off-grid-solar-system','home','Sistem tenaga surya mandiri dengan penyimpanan baterai untuk lokasi tanpa jaringan listrik atau dengan jaringan yang tidak stabil.','<p>Sistem off-grid berdiri sendiri: panel surya menghasilkan listrik, baterai menyimpannya, dan inverter menyalurkannya ke beban. Solusi ini cocok untuk lokasi terpencil, fasilitas lapangan, dan area yang belum terjangkau jaringan listrik.</p><p>Kami merancang kapasitas panel dan baterai berdasarkan pola pemakaian agar pasokan tetap terjaga.</p>','assets/images/placeholders/service-off-grid.svg','Pasokan listrik mandiri di lokasi tanpa jaringan
+(1,'Off-Grid Solar System','off-grid-solar-system','home','Sistem mandiri dengan baterai untuk lokasi yang belum terjangkau listrik atau pasokannya belum stabil.','<p>Sistem off-grid berdiri sendiri: panel surya menghasilkan listrik, baterai menyimpannya, dan inverter menyalurkannya ke beban. Solusi ini cocok untuk lokasi terpencil, fasilitas lapangan, dan area yang belum terjangkau jaringan listrik.</p><p>Kami merancang kapasitas panel dan baterai berdasarkan pola pemakaian agar pasokan tetap terjaga.</p>','assets/images/placeholders/service-off-grid.svg','Pasokan listrik mandiri di lokasi tanpa jaringan
 Kapasitas dirancang sesuai pola pemakaian
 Cocok untuk fasilitas terpencil dan kebutuhan darurat
 Mengurangi ketergantungan pada genset
@@ -399,7 +399,7 @@ Desain & Penawaran | Perencanaan teknis serta rincian lingkup pekerjaan.
 Pelaksanaan | Pengadaan dan instalasi oleh tim yang berpengalaman.
 Uji & Serah Terima | Pengujian fungsi dan penyerahan sistem beserta panduan.
 Dukungan Purna Instalasi | Monitoring dan bantuan teknis berkelanjutan.',NULL,NULL,4,1,1),
-(3,'Hybrid Solar System','hybrid-solar-system','layers','Kombinasi tenaga surya, baterai, dan jaringan listrik untuk pasokan yang lebih andal dan fleksibel.','<p>Sistem hybrid memadukan keunggulan on-grid dan off-grid. Energi surya dimanfaatkan secara maksimal, kelebihannya disimpan di baterai, dan jaringan listrik atau genset menjadi cadangan saat diperlukan.</p><p>Solusi ini ideal bagi pelanggan yang membutuhkan keandalan pasokan sekaligus efisiensi biaya energi.</p>','assets/images/placeholders/service-hybrid.svg','Cadangan daya saat gangguan jaringan
+(3,'Hybrid Solar System','hybrid-solar-system','layers','Gabungan panel surya, baterai, dan jaringan listrik agar pasokan lebih andal dan fleksibel.','<p>Sistem hybrid memadukan keunggulan on-grid dan off-grid. Energi surya dimanfaatkan secara maksimal, kelebihannya disimpan di baterai, dan jaringan listrik atau genset menjadi cadangan saat diperlukan.</p><p>Solusi ini ideal bagi pelanggan yang membutuhkan keandalan pasokan sekaligus efisiensi biaya energi.</p>','assets/images/placeholders/service-hybrid.svg','Cadangan daya saat gangguan jaringan
 Pemanfaatan energi surya yang lebih optimal
 Fleksibel untuk berbagai skenario beban
 Dapat diintegrasikan dengan sistem monitoring
@@ -408,7 +408,7 @@ Desain & Penawaran | Perencanaan teknis serta rincian lingkup pekerjaan.
 Pelaksanaan | Pengadaan dan instalasi oleh tim yang berpengalaman.
 Uji & Serah Terima | Pengujian fungsi dan penyerahan sistem beserta panduan.
 Dukungan Purna Instalasi | Monitoring dan bantuan teknis berkelanjutan.',NULL,NULL,5,1,1),
-(3,'Energy Storage Solution','energy-storage-solution','battery','Sistem penyimpanan energi berbasis baterai untuk menjaga kontinuitas pasokan dan mengoptimalkan penggunaan energi.','<p>Penyimpanan energi memungkinkan listrik yang dihasilkan pada siang hari digunakan kapan pun dibutuhkan. Elvara merancang solusi baterai yang terintegrasi dengan sistem surya, lengkap dengan manajemen baterai dan proteksi.</p><p>Tersedia konfigurasi untuk kebutuhan residensial hingga komersial dan industri.</p>','assets/images/placeholders/service-storage.svg','Menyimpan kelebihan energi surya untuk dipakai malam hari
+(3,'Energy Storage Solution','energy-storage-solution','battery','Baterai penyimpan energi agar listrik tetap tersedia dan pemakaiannya lebih efisien.','<p>Penyimpanan energi memungkinkan listrik yang dihasilkan pada siang hari digunakan kapan pun dibutuhkan. Elvara merancang solusi baterai yang terintegrasi dengan sistem surya, lengkap dengan manajemen baterai dan proteksi.</p><p>Tersedia konfigurasi untuk kebutuhan residensial hingga komersial dan industri.</p>','assets/images/placeholders/service-storage.svg','Menyimpan kelebihan energi surya untuk dipakai malam hari
 Membantu menjaga kontinuitas operasional
 Integrasi dengan sistem on-grid, off-grid, maupun hybrid
 Dilengkapi sistem manajemen baterai dan proteksi
@@ -417,7 +417,7 @@ Desain & Penawaran | Perencanaan teknis serta rincian lingkup pekerjaan.
 Pelaksanaan | Pengadaan dan instalasi oleh tim yang berpengalaman.
 Uji & Serah Terima | Pengujian fungsi dan penyerahan sistem beserta panduan.
 Dukungan Purna Instalasi | Monitoring dan bantuan teknis berkelanjutan.',NULL,NULL,6,1,1),
-(4,'Renewable Energy Consulting','renewable-energy-consulting','target','Konsultasi teknis dan studi kelayakan untuk menentukan strategi energi terbarukan yang paling tepat bagi Anda.','<p>Sebelum berinvestasi, penting memahami potensi, kebutuhan, dan opsi yang tersedia. Tim kami membantu melakukan analisis konsumsi energi, studi kelayakan teknis, serta menyusun rekomendasi sistem yang realistis.</p><p>Hasilnya adalah peta jalan yang jelas, sehingga keputusan Anda berbasis data.</p>','assets/images/placeholders/service-consulting.svg','Analisis kebutuhan dan profil konsumsi energi
+(4,'Renewable Energy Consulting','renewable-energy-consulting','target','Konsultasi teknis dan studi kelayakan untuk membantu Anda memilih langkah energi terbarukan yang tepat.','<p>Sebelum berinvestasi, penting memahami potensi, kebutuhan, dan opsi yang tersedia. Tim kami membantu melakukan analisis konsumsi energi, studi kelayakan teknis, serta menyusun rekomendasi sistem yang realistis.</p><p>Hasilnya adalah peta jalan yang jelas, sehingga keputusan Anda berbasis data.</p>','assets/images/placeholders/service-consulting.svg','Analisis kebutuhan dan profil konsumsi energi
 Studi kelayakan teknis
 Rekomendasi konfigurasi sistem yang realistis
 Perbandingan skenario solusi
@@ -426,7 +426,7 @@ Analisis | Evaluasi potensi dan skenario sistem.
 Rekomendasi | Konsep solusi, estimasi, dan prioritas.
 Presentasi | Pemaparan hasil dan diskusi bersama Anda.
 Tindak Lanjut | Pendampingan menuju implementasi.',NULL,NULL,7,1,1),
-(4,'Maintenance & Technical Support','maintenance-technical-support','wrench','Pemeliharaan berkala dan dukungan teknis agar sistem tenaga surya tetap bekerja optimal dalam jangka panjang.','<p>Sistem tenaga surya yang terawat akan bekerja lebih efisien dan tahan lama. Layanan pemeliharaan kami mencakup inspeksi rutin, pembersihan panel, pengecekan kelistrikan, serta analisis performa.</p><p>Jika terjadi kendala, tim dukungan teknis siap membantu proses diagnosis dan perbaikan.</p>','assets/images/placeholders/service-maintenance.svg','Inspeksi dan pembersihan terjadwal
+(4,'Maintenance & Technical Support','maintenance-technical-support','wrench','Perawatan berkala dan bantuan teknis agar sistem surya Anda terus bekerja optimal.','<p>Sistem tenaga surya yang terawat akan bekerja lebih efisien dan tahan lama. Layanan pemeliharaan kami mencakup inspeksi rutin, pembersihan panel, pengecekan kelistrikan, serta analisis performa.</p><p>Jika terjadi kendala, tim dukungan teknis siap membantu proses diagnosis dan perbaikan.</p>','assets/images/placeholders/service-maintenance.svg','Inspeksi dan pembersihan terjadwal
 Pengecekan kelistrikan dan proteksi
 Analisis performa dan pelaporan
 Dukungan diagnosis serta perbaikan

@@ -55,10 +55,10 @@ $wa = wa_number() !== '';
           </ul>
         <?php endif; ?>
         <div class="pd__actions" data-reveal>
-          <a class="btn <?= $wa ? 'btn--wa' : 'btn--primary' ?>" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message', '', 18) ?> Tanyakan Produk</a>
-          <a class="btn btn--outline" href="<?= e(url('hubungi-kami?produk=' . urlencode($p['slug']))) ?>">Minta Penawaran <?= icon('arrow-right', '', 18) ?></a>
+          <a class="btn <?= $wa ? 'btn--wa' : 'btn--primary' ?>" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message', '', 18) ?> Tanyakan produk</a>
+          <a class="btn btn--outline" href="<?= e(url('hubungi-kami?produk=' . urlencode($p['slug']))) ?>">Minta penawaran <?= icon('arrow-right', '', 18) ?></a>
         </div>
-        <div class="pd__note" data-reveal><?= icon('alert') ?><span>Harga dan ketersediaan tidak ditampilkan di situs ini. Hubungi tim kami untuk informasi terbaru dan penawaran resmi.</span></div>
+        <div class="pd__note" data-reveal><?= icon('alert') ?><span>Harga dan ketersediaan tidak kami cantumkan di sini. Silakan hubungi tim kami untuk penawaran terbaru.</span></div>
       </div>
     </div>
 
@@ -80,7 +80,7 @@ $wa = wa_number() !== '';
 <?php if ($related): ?>
 <section class="section section--soft">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>Produk Terkait</span><h2 class="h-2" data-split>Anda mungkin juga membutuhkan</h2></div>
+    <div class="section-head"><span class="eyebrow" data-reveal>Produk terkait</span><h2 class="h-2" data-split>Anda mungkin juga membutuhkan</h2></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))" data-stagger>
       <?php foreach (array_slice($related, 0, 4) as $r) render_product_card($r); ?>
     </div>

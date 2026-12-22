@@ -67,7 +67,7 @@ function render_product_card(array $p, array $o = []): void
       <ul class="pcard__specs"><?php foreach ($specs as $sp): ?><li><span><?= e($sp[0]) ?></span><b><?= e($sp[1]) ?></b></li><?php endforeach; ?></ul>
     <?php endif; ?>
     <div class="pcard__actions">
-      <a class="link-arrow" href="<?= e(url('produk/' . $p['slug'])) ?>">Detail Produk <?= icon('arrow-right', '', 16) ?></a>
+      <a class="link-arrow" href="<?= e(url('produk/' . $p['slug'])) ?>">Detail produk <?= icon('arrow-right', '', 16) ?></a>
       <a class="link-arrow" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message') ?> Tanyakan</a>
     </div>
   </div>
@@ -108,7 +108,7 @@ function render_post_card(array $b, bool $feature = false): void
     <div class="post__meta"><span><?= icon('calendar') ?> <?= e(format_date_id($b['published_at'])) ?></span></div>
     <h3 class="post__title"><a href="<?= e(url('blog/' . $b['slug'])) ?>"><?= e($b['title']) ?></a></h3>
     <p class="post__excerpt"><?= e($b['excerpt']) ?></p>
-    <a class="link-arrow" href="<?= e(url('blog/' . $b['slug'])) ?>">Baca Selengkapnya <?= icon('arrow-right', '', 18) ?></a>
+    <a class="link-arrow" href="<?= e(url('blog/' . $b['slug'])) ?>">Baca selengkapnya <?= icon('arrow-right', '', 18) ?></a>
   </div>
 </article>
     <?php
@@ -146,7 +146,7 @@ function render_why_section(array $why, bool $withImage = true): void
   <div class="container">
     <div class="why">
       <div class="why__side">
-        <span class="eyebrow" data-reveal><?= e($why['subtitle'] ?: 'Why Elvara') ?></span>
+        <span class="eyebrow" data-reveal><?= e($why['subtitle'] ?: 'Keunggulan Kami') ?></span>
         <h2 id="why-title" class="h-1" data-split><?= e($why['title']) ?></h2>
         <p class="lead" style="margin-top:1.2rem" data-reveal><?= e($why['content']) ?></p>
         <?php if ($withImage): ?>
@@ -182,11 +182,11 @@ function render_cta(): void
     <div class="cta__inner">
       <div>
         <span class="eyebrow" data-reveal>Hubungi Elvara</span>
-        <h2 id="cta-title" class="h-1" data-split><?= accent_headline(setting('cta_headline', "Let's Build a Sustainable Future Together.")) ?></h2>
+        <h2 id="cta-title" class="h-1" data-split><?= accent_headline(setting('cta_headline', 'Mari wujudkan masa depan yang lebih berkelanjutan.')) ?></h2>
       </div>
       <p class="lead" data-reveal><?= e(setting('cta_text')) ?></p>
       <div class="cta__actions" data-reveal>
-        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Konsultasi Sekarang <?= icon('arrow-right', '', 18) ?></a>
+        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Konsultasi sekarang <?= icon('arrow-right', '', 18) ?></a>
         <?php if ($wa): ?><a class="btn btn--ghost-light" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', '', 18) ?> Chat WhatsApp</a><?php endif; ?>
       </div>
     </div>

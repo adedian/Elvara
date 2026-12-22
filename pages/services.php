@@ -10,7 +10,7 @@ page_meta([
     'image' => setting('banner_services'),
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Layanan Kami', 'Solusi Terintegrasi', 'Dari konsultasi hingga pemeliharaan — layanan energi terbarukan yang dirancang mengikuti kebutuhan Anda.', setting('banner_services'), [['Beranda', url()], ['Layanan', null]]);
+render_page_banner('Layanan Kami', 'Solusi Terpadu', 'Dari konsultasi hingga perawatan, layanan energi terbarukan yang disesuaikan dengan kebutuhan Anda.', setting('banner_services'), [['Beranda', url()], ['Layanan', null]]);
 ?>
 <section class="section">
   <div class="container">
@@ -42,7 +42,7 @@ render_page_banner('Layanan Kami', 'Solusi Terintegrasi', 'Dari konsultasi hingg
           <?php if ($benefits): ?>
             <ul class="tick-list"><?php foreach ($benefits as $b): ?><li><?= icon('check') ?><span><?= e($b) ?></span></li><?php endforeach; ?></ul>
           <?php endif; ?>
-          <a class="btn btn--navy" href="<?= e(url('layanan/' . $s['slug'])) ?>">Pelajari Selengkapnya <?= icon('arrow-right', '', 18) ?></a>
+          <a class="btn btn--navy" href="<?= e(url('layanan/' . $s['slug'])) ?>">Pelajari selengkapnya <?= icon('arrow-right', '', 18) ?></a>
         </div>
       </article>
     <?php endforeach; ?>

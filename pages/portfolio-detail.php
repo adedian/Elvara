@@ -18,7 +18,7 @@ page_meta([
     ]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner($p['title'], $p['category_name'] ?: 'Portfolio', $p['short_description'], $p['cover_image'], [['Beranda', url()], ['Portfolio', url('portfolio')], [$p['title'], null]]);
+render_page_banner($p['title'], $p['category_name'] ?: 'Portofolio', $p['short_description'], $p['cover_image'], [['Beranda', url()], ['Portofolio', url('portfolio')], [$p['title'], null]]);
 ?>
 <section class="section" style="padding-top:0">
   <div class="container">
@@ -32,14 +32,14 @@ render_page_banner($p['title'], $p['category_name'] ?: 'Portfolio', $p['short_de
 
     <div class="overview" style="margin-top:clamp(3rem,6vw,5rem);align-items:start">
       <div>
-        <span class="eyebrow" data-reveal>Tentang Proyek</span>
+        <span class="eyebrow" data-reveal>Tentang proyek</span>
         <h2 class="h-2" data-split><?= e($p['title']) ?></h2>
       </div>
       <div class="prose" data-reveal><?= $p['description'] ?></div>
     </div>
 
     <?php if ($gallery): ?>
-      <h2 class="h-3" style="margin:clamp(3rem,6vw,5rem) 0 1.6rem" data-reveal>Galeri Proyek</h2>
+      <h2 class="h-3" style="margin:clamp(3rem,6vw,5rem) 0 1.6rem" data-reveal>Galeri proyek</h2>
       <div class="mosaic" data-stagger>
         <?php foreach ($gallery as $g): ?>
           <a href="<?= e(media($g['image'])) ?>" target="_blank" rel="noopener" aria-label="Buka gambar galeri"><?= img_tag($g['image'], $g['caption'] ?: $p['title']) ?></a>
@@ -59,7 +59,7 @@ render_page_banner($p['title'], $p['category_name'] ?: 'Portfolio', $p['short_de
 <?php if ($related): ?>
 <section class="section section--soft">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>Proyek Serupa</span><h2 class="h-2" data-split>Lihat proyek lainnya</h2></div>
+    <div class="section-head"><span class="eyebrow" data-reveal>Proyek serupa</span><h2 class="h-2" data-split>Lihat proyek lainnya</h2></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))">
       <?php foreach ($related as $r) { echo '<div style="min-height:340px;position:relative;display:grid">'; render_portfolio_card($r); echo '</div>'; } ?>
     </div>

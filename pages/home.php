@@ -34,8 +34,8 @@ require ELVARA_ROOT . '/includes/header.php';
     <div class="hero__row">
       <p class="hero__sub"><?= e(setting('hero_subheadline')) ?></p>
       <div class="hero__cta">
-        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>"><?= e(setting('hero_cta_primary', 'Konsultasi Sekarang')) ?> <?= icon('arrow-right', '', 18) ?></a>
-        <a class="btn btn--ghost-light" href="#solusi"><?= e(setting('hero_cta_secondary', 'Jelajahi Solusi Kami')) ?></a>
+        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>"><?= e(setting('hero_cta_primary', 'Konsultasi sekarang')) ?> <?= icon('arrow-right', '', 18) ?></a>
+        <a class="btn btn--ghost-light" href="#solusi"><?= e(setting('hero_cta_secondary', 'Jelajahi solusi kami')) ?></a>
       </div>
     </div>
     <?php if ($chips): ?>
@@ -84,7 +84,7 @@ require ELVARA_ROOT . '/includes/header.php';
       <?php endforeach; ?>
     </div>
     <?php if (setting('stats_is_placeholder', '1') === '1'): ?>
-      <p class="stats__note" data-reveal><?= icon('alert') ?> Data contoh (placeholder) — bukan angka aktual perusahaan. Ubah melalui Admin › Tentang Kami.</p>
+      <p class="stats__note" data-reveal><?= icon('alert') ?> Angka di atas masih contoh, belum data resmi perusahaan. Ubah melalui Admin › Tentang Kami.</p>
     <?php endif; ?>
   </div>
 </section>
@@ -96,11 +96,11 @@ require ELVARA_ROOT . '/includes/header.php';
     <div class="section-head section-head--split">
       <div>
         <span class="eyebrow" data-reveal>Layanan Kami</span>
-        <h2 id="svc-title" class="h-1" data-split>Solusi energi surya dari hulu ke hilir</h2>
+        <h2 id="svc-title" class="h-1" data-split>Solusi tenaga surya dari awal sampai akhir</h2>
       </div>
       <div>
-        <p class="lead" data-reveal>Dari konsultasi hingga pemeliharaan, kami menghadirkan layanan terintegrasi yang dirancang mengikuti kebutuhan dan kondisi lokasi Anda.</p>
-        <p style="margin-top:1.4rem" data-reveal><a class="link-arrow" href="<?= e(url('layanan')) ?>">Lihat Semua Layanan <?= icon('arrow-right', '', 18) ?></a></p>
+        <p class="lead" data-reveal>Mulai dari konsultasi sampai perawatan, semuanya bisa Anda percayakan kepada kami, disesuaikan dengan kebutuhan dan kondisi lokasi.</p>
+        <p style="margin-top:1.4rem" data-reveal><a class="link-arrow" href="<?= e(url('layanan')) ?>">Lihat semua layanan <?= icon('arrow-right', '', 18) ?></a></p>
       </div>
     </div>
     <div class="svx" data-svx>
@@ -156,7 +156,7 @@ require ELVARA_ROOT . '/includes/header.php';
         </div>
       </div>
     </div>
-    <p class="text-center" style="margin-top:2.4rem" data-reveal><a class="btn btn--navy" href="<?= e(url('produk')) ?>">Lihat Semua Produk <?= icon('arrow-right', '', 18) ?></a></p>
+    <p class="text-center" style="margin-top:2.4rem" data-reveal><a class="btn btn--navy" href="<?= e(url('produk')) ?>">Lihat semua produk <?= icon('arrow-right', '', 18) ?></a></p>
   </div>
 </section>
 <?php endif; ?>
@@ -170,10 +170,10 @@ require ELVARA_ROOT . '/includes/header.php';
   <div class="container">
     <div class="section-head section-head--split">
       <div>
-        <span class="eyebrow" data-reveal>Portfolio</span>
+        <span class="eyebrow" data-reveal>Portofolio</span>
         <h2 id="pf-title" class="h-1" data-split>Proyek yang kami wujudkan</h2>
       </div>
-      <ul class="pills" aria-label="Filter kategori portfolio" data-filter="#home-portfolio" data-filter-grid data-reveal>
+      <ul class="pills" aria-label="Filter kategori portofolio" data-filter="#home-portfolio" data-filter-grid data-reveal>
         <li><button class="pill is-active" type="button" data-filter-value="*">Semua</button></li>
         <?php foreach (get_portfolio_categories() as $c): if (!in_array($c['slug'], $pfCatSlugs, true)) continue; ?>
           <li><button class="pill" type="button" data-filter-value="<?= e($c['slug']) ?>"><?= e($c['name']) ?></button></li>
@@ -183,7 +183,7 @@ require ELVARA_ROOT . '/includes/header.php';
     <div class="pf-grid" id="home-portfolio">
       <?php foreach ($pfAll as $p) render_portfolio_card($p); ?>
     </div>
-    <p class="text-center" style="margin-top:2.6rem" data-reveal><a class="btn btn--navy" href="<?= e(url('portfolio')) ?>">Lihat Semua Portfolio <?= icon('arrow-right', '', 18) ?></a></p>
+    <p class="text-center" style="margin-top:2.6rem" data-reveal><a class="btn btn--navy" href="<?= e(url('portfolio')) ?>">Lihat semua proyek <?= icon('arrow-right', '', 18) ?></a></p>
   </div>
 </section>
 <?php endif; ?>
@@ -194,10 +194,10 @@ require ELVARA_ROOT . '/includes/header.php';
   <div class="container">
     <div class="section-head section-head--split">
       <div>
-        <span class="eyebrow" data-reveal>Latest Insights</span>
-        <h2 id="blog-title" class="h-1" data-split>Wawasan terbaru seputar energi surya</h2>
+        <span class="eyebrow" data-reveal>Artikel Terbaru</span>
+        <h2 id="blog-title" class="h-1" data-split>Wawasan seputar energi surya</h2>
       </div>
-      <a class="link-arrow" href="<?= e(url('blog')) ?>" data-reveal>Lihat Semua Artikel <?= icon('arrow-right', '', 18) ?></a>
+      <a class="link-arrow" href="<?= e(url('blog')) ?>" data-reveal>Lihat semua artikel <?= icon('arrow-right', '', 18) ?></a>
     </div>
     <div class="posts posts--home" data-stagger>
       <?php foreach ($posts as $i => $b) render_post_card($b, $i === 0); ?>

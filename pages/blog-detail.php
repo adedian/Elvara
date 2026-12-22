@@ -65,8 +65,8 @@ require ELVARA_ROOT . '/includes/header.php';
 <section class="section section--soft">
   <div class="container">
     <div class="section-head section-head--split">
-      <div><span class="eyebrow" data-reveal>Artikel Terkait</span><h2 class="h-2" data-split>Baca juga</h2></div>
-      <a class="link-arrow" href="<?= e(url('blog')) ?>" data-reveal>Lihat Semua Artikel <?= icon('arrow-right', '', 18) ?></a>
+      <div><span class="eyebrow" data-reveal>Artikel terkait</span><h2 class="h-2" data-split>Baca juga</h2></div>
+      <a class="link-arrow" href="<?= e(url('blog')) ?>" data-reveal>Lihat semua artikel <?= icon('arrow-right', '', 18) ?></a>
     </div>
     <div class="posts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))" data-stagger>
       <?php foreach ($related as $r) render_post_card($r); ?>

@@ -20,6 +20,7 @@ $css = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/style.min.css') ? 'asset
 $navServices = get_services(8);
 $navCats = get_product_categories();
 $menu = [
+    ['key' => 'home', 'label' => 'Home', 'href' => ''],
     ['key' => 'about', 'label' => 'Tentang Kami', 'href' => 'tentang-kami'],
     ['key' => 'services', 'label' => 'Layanan', 'href' => 'layanan', 'dd' => 'services'],
     ['key' => 'products', 'label' => 'Produk', 'href' => 'produk', 'dd' => 'products'],

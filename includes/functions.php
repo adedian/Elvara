@@ -458,6 +458,43 @@ function save_upload(array $file, string $folder, array $opts = []): ?string
     return 'uploads/' . $folder . '/' . $name;
 }
 
+/** Validates and stores an uploaded PDF. Returns relative path ("uploads/...") or null. */
+function save_document(array $file, string $folder): ?string
+{
+    $err = $file['error'] ?? UPLOAD_ERR_NO_FILE;
+    if ($err === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+    if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
+        throw new RuntimeException('Ukuran file melebihi batas server (' . ini_get('upload_max_filesize') . ').');
+    }
+    if ($err !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Upload gagal (kode ' . (int)$err . ').');
+    }
+    if (!is_uploaded_file($file['tmp_name'])) {
+        throw new RuntimeException('Berkas upload tidak valid.');
+    }
+    if ($file['size'] > DOCUMENT_MAX_BYTES) {
+        throw new RuntimeException('Ukuran file melebihi batas ' . round(DOCUMENT_MAX_BYTES / 1048576) . ' MB.');
+    }
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if ($mime !== 'application/pdf' || file_get_contents($file['tmp_name'], false, null, 0, 5) !== '%PDF-') {
+        throw new RuntimeException('Format tidak didukung. Gunakan file PDF.');
+    }
+    $folder = preg_replace('/[^a-z0-9_\-\/]/i', '', $folder);
+    $dir = ELVARA_ROOT . '/uploads/' . $folder;
+    if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
+        throw new RuntimeException('Folder upload tidak dapat dibuat.');
+    }
+    $base = substr(slugify(pathinfo((string)$file['name'], PATHINFO_FILENAME)), 0, 80) ?: 'datasheet';
+    $name = $base . '-' . bin2hex(random_bytes(4)) . '.pdf';
+    if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) {
+        throw new RuntimeException('File tidak dapat disimpan.');
+    }
+    @chmod($dir . '/' . $name, 0644);
+    return 'uploads/' . $folder . '/' . $name;
+}
+
 /** Normalises $_FILES['x'] (single or multiple) into a flat list of file arrays. */
 function files_list(string $key): array
 {

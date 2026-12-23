@@ -15,7 +15,7 @@ foreach ($cats as $c) {
 }
 page_meta([
     'title' => $curCat ? $curCat['name'] . ' — Produk' : 'Produk',
-    'description' => 'Katalog produk Elvara: solar panel, inverter, battery energy storage, aksesoris, monitoring, dan komponen kelistrikan.',
+    'description' => 'Katalog produk Elvara: solar panel, inverter, battery energy storage, mounting system, monitoring, komponen kelistrikan, EV charging, dan solar pump.',
     'nav' => 'products',
     'image' => setting('banner_products'),
     'noindex' => $q !== '' || $pg['page'] > 1,

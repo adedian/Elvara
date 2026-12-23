@@ -405,6 +405,27 @@ function prod_wallbattery() {
     foreach ([0, 1, 2] as $i) $b .= '<rect x="' . fmt(300 + $i * 140) . '" y="620" width="60" height="70" rx="8" fill="url(#metv)"/><rect x="' . fmt(314 + $i * 140) . '" y="690" width="32" height="14" rx="4" fill="#41576a"/>';
     return svg($W, $H, $defs, $b);
 }
+function prod_evcharger($variant = 'ac') {
+    $W = 1200; $H = 900; [$defs, $b] = prod_bg($W, $H);
+    $defs .= lg('ev', 0, 0, 0, 1, [[0, '#ffffff'], [1, '#d3e0ea']]) . lg('evled', 0, 0, 1, 0, [[0, ORANGE], [1, WARM]]);
+    $bolt = fn($x, $y, $s) => '<path d="M13 2L3 14h9l-1 8 10-12h-9z" transform="translate(' . fmt($x) . ' ' . fmt($y) . ') scale(' . fmt($s) . ')" fill="' . ORANGE . '"/>';
+    $cable = fn($d) => '<path d="' . $d . '" fill="none" stroke="#1d3246" stroke-width="22" stroke-linecap="round"/><path d="' . $d . '" fill="none" stroke="#4b6880" stroke-width="5" stroke-linecap="round" opacity=".7"/>';
+    $plug = fn($x, $y) => '<rect x="' . fmt($x - 34) . '" y="' . fmt($y) . '" width="68" height="104" rx="22" fill="#24405a"/><rect x="' . fmt($x - 24) . '" y="' . fmt($y + 14) . '" width="48" height="48" rx="24" fill="#0a2a47" stroke="#6f8aa0" stroke-width="3"/><circle cx="' . fmt($x - 9) . '" cy="' . fmt($y + 38) . '" r="5" fill="#c6d3de"/><circle cx="' . fmt($x + 9) . '" cy="' . fmt($y + 38) . '" r="5" fill="#c6d3de"/>';
+    if ($variant === 'dc') {
+        $b .= floor_shadow(600, 806, 330, 28);
+        $b .= $cable('M430 400C290 430 280 640 372 700C410 724 424 660 420 600') . $cable('M770 400C910 430 920 640 828 700C790 724 776 660 780 600');
+        $b .= '<rect x="430" y="110" width="340" height="690" rx="30" fill="url(#ev)" stroke="#bccbd8" stroke-width="2"/><rect x="456" y="138" width="288" height="250" rx="18" fill="' . NAVY . '"/>';
+        $b .= $bolt(546, 190, 4.6) . '<rect x="490" y="340" width="220" height="16" rx="8" fill="#0a2a47"/><rect x="492" y="342" width="150" height="12" rx="6" fill="url(#evled)"/>';
+        foreach (range(0, 7) as $i) $b .= '<rect x="490" y="' . (540 + $i * 24) . '" width="220" height="9" rx="4.5" fill="#9db1c1" opacity=".65"/>';
+        $b .= '<rect x="450" y="796" width="300" height="16" rx="6" fill="#41576a"/>' . $plug(420, 500) . $plug(780, 500);
+    } else {
+        $b .= floor_shadow(600, 806, 260, 22);
+        $b .= $cable('M600 600C600 760 860 800 880 640C888 570 872 520 850 470');
+        $b .= '<rect x="430" y="170" width="340" height="450" rx="58" fill="#07203a" opacity=".13" transform="translate(14 18)"/><rect x="430" y="170" width="340" height="450" rx="58" fill="url(#ev)" stroke="#bccbd8" stroke-width="2"/><rect x="466" y="206" width="268" height="268" rx="40" fill="' . NAVY . '"/>';
+        $b .= $bolt(528, 268, 6) . '<rect x="500" y="520" width="200" height="18" rx="9" fill="#c6d3de"/><rect x="500" y="520" width="132" height="18" rx="9" fill="url(#evled)"/>' . $plug(850, 380);
+    }
+    return svg($W, $H, $defs, $b);
+}
 function prod_mounting() {
     $W = 1200; $H = 900; [$defs, $b] = prod_bg($W, $H);
     $b .= floor_shadow(600, 790, 440, 30);
@@ -544,6 +565,8 @@ save('product-inverter-hybrid', prod_inverter('hybrid'));
 save('product-battery-rack', prod_rack());
 save('product-battery-home', prod_wallbattery());
 save('product-mounting', prod_mounting());
+save('product-ev-charger-ac', prod_evcharger('ac'));
+save('product-ev-charger-dc', prod_evcharger('dc'));
 save('product-cables', prod_cables());
 save('product-monitoring', prod_monitor());
 save('product-meter', prod_meter());

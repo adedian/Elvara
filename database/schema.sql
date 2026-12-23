@@ -118,6 +118,7 @@ CREATE TABLE products (
     description MEDIUMTEXT NULL,
     specifications TEXT NULL COMMENT 'One spec per line: "Label | Value"',
     image VARCHAR(255) NULL,
+    datasheet VARCHAR(255) NULL COMMENT 'PDF: uploads/... path or https:// URL',
     is_featured TINYINT(1) NOT NULL DEFAULT 0,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     is_dummy TINYINT(1) NOT NULL DEFAULT 0,

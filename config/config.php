@@ -82,6 +82,9 @@ define('SITE_ORIGIN', detect_origin());
 define('SITE_URL', rtrim(SITE_ORIGIN . ((string)env('APP_URL', '') !== '' ? rtrim((string)(parse_url((string)env('APP_URL'), PHP_URL_PATH) ?? ''), '/') : BASE_PATH), '/'));
 define('IS_HTTPS', strpos(SITE_ORIGIN, 'https://') === 0);
 
+/** Size limit for product datasheets (PDF). */
+const DOCUMENT_MAX_BYTES = 20 * 1024 * 1024;
+
 /** Allowed upload types (images only). SVG is deliberately NOT accepted for uploads (XSS risk). */
 const UPLOAD_ALLOWED_MIME = [
     'image/jpeg' => 'jpg',

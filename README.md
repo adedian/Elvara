@@ -54,6 +54,8 @@ Relasi memakai foreign key (`ON DELETE SET NULL` untuk kategori, `CASCADE` untuk
 
 1. Pasang XAMPP (PHP ≥ 8.1 dengan ekstensi `pdo_mysql`, `mbstring`, `gd` (+WebP), `fileinfo`) dan jalankan **Apache** + **MySQL**.
 2. Salin folder proyek ke `C:\xampp\htdocs\Elvara`.
+> Sudah punya database dari versi sebelumnya? Jangan impor ulang (isi lama akan terhapus). Impor saja file terbaru di `database/updates/`.
+
 3. Buat database dan impor data:
    - phpMyAdmin → *New* → nama `elvara`, collation `utf8mb4_unicode_ci` → *Import* → pilih `database/elvara.sql`; atau lewat terminal:
      ```powershell

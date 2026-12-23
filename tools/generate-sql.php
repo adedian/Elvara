@@ -168,54 +168,27 @@ foreach ($services as $i => $s) $serviceRows[] = [
 
 /* ------------------------------------------------------------------ products */
 $prodCats = [['Solar Panel', 'sun', 'Modul surya untuk berbagai skala kebutuhan.'], ['Solar Inverter', 'cpu', 'Inverter yang mengubah arus DC menjadi AC.'], ['Battery Energy Storage', 'battery', 'Penyimpanan energi berbasis baterai.'],
-             ['Solar Accessories', 'tool', 'Struktur dudukan, kabel, dan konektor.'], ['Monitoring System', 'activity', 'Pemantauan produksi dan konsumsi energi.'], ['Electrical Components', 'zap', 'Proteksi dan distribusi kelistrikan.']];
+             ['Mounting System', 'tool', 'Struktur dudukan untuk pemasangan panel surya.'], ['Monitoring System', 'activity', 'Pemantauan produksi dan konsumsi energi.'], ['Electrical Components', 'zap', 'Proteksi, distribusi, kabel, dan konektor.'],
+             ['EV Charging', 'plug', 'Pengisian daya untuk kendaraan listrik.'], ['Solar Pump', 'droplet', 'Pompa air bertenaga surya.']];
 $productCategories = [];
 foreach ($prodCats as $i => $c) $productCategories[] = ['name' => $c[0], 'slug' => slugify($c[0]), 'description' => $c[2], 'icon' => $c[1], 'sort_order' => $i + 1];
-$specNote = 'Sesuai datasheet produk';
-$products = [
-    [1, 'Modul Surya Monocrystalline', 'product-panel-mono', 'Modul fotovoltaik monocrystalline untuk instalasi atap maupun ground-mounted.',
-     "<p>Modul surya monocrystalline dikenal efisien dan cocok untuk lahan atau atap dengan ruang terbatas. Elvara membantu memilih kelas daya dan konfigurasi yang sesuai dengan desain sistem Anda.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Teknologi Sel | Monocrystalline\nAplikasi | Residensial, komersial, industri\nDaya & Dimensi | $specNote\nGaransi | Sesuai ketentuan produsen"],
-    [1, 'Modul Surya Bifacial', 'product-panel-bifacial', 'Modul bifacial yang menangkap cahaya dari dua sisi untuk potensi produksi energi lebih tinggi.',
-     "<p>Modul bifacial memanfaatkan pantulan cahaya pada sisi belakang sehingga cocok untuk instalasi ground-mounted atau atap datar dengan permukaan reflektif.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Teknologi Sel | Bifacial\nAplikasi | Solar farm, atap datar\nDaya & Dimensi | $specNote\nGaransi | Sesuai ketentuan produsen"],
-    [2, 'Solar Inverter On-Grid', 'product-inverter-string', 'Inverter string untuk sistem on-grid dengan monitoring performa.',
-     "<p>Inverter on-grid mengubah arus searah dari panel surya menjadi arus bolak-balik yang tersinkron dengan jaringan listrik. Dilengkapi proteksi dan antarmuka monitoring.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Tipe | String inverter on-grid\nAplikasi | Komersial, residensial\nKapasitas | $specNote\nKomunikasi | Monitoring jarak jauh"],
-    [2, 'Hybrid Inverter', 'product-inverter-hybrid', 'Inverter hybrid yang mengelola panel surya, baterai, dan jaringan listrik dalam satu perangkat.',
-     "<p>Hybrid inverter memudahkan integrasi tenaga surya dengan baterai dan jaringan listrik, lengkap dengan fitur cadangan daya saat gangguan.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Tipe | Hybrid inverter\nAplikasi | Hybrid, backup daya\nKapasitas | $specNote\nKomunikasi | Monitoring jarak jauh"],
-    [3, 'Battery Energy Storage Rack', 'product-battery-rack', 'Rak baterai modular untuk penyimpanan energi skala komersial dan industri.',
-     "<p>Sistem baterai berformat rak yang mudah diperluas, dilengkapi manajemen baterai (BMS) untuk menjaga keamanan dan performa.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Format | Rack modular\nAplikasi | Komersial, industri\nKapasitas | $specNote\nProteksi | Battery Management System (BMS)"],
-    [3, 'Home Battery Storage', 'product-battery-home', 'Baterai penyimpanan berformat dinding untuk rumah tinggal dan bangunan kecil.',
-     "<p>Baterai ringkas yang dapat dipasang di dinding dan terintegrasi dengan inverter hybrid untuk cadangan daya serta optimalisasi energi surya.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Format | Wall-mounted\nAplikasi | Residensial, bangunan kecil\nKapasitas | $specNote\nProteksi | Battery Management System (BMS)"],
-    [4, 'Mounting Structure Atap', 'product-mounting', 'Struktur dudukan modul surya dari aluminium untuk berbagai jenis atap.',
-     "<p>Rangka dan rel pemasangan dengan klem yang dirancang agar kokoh, tahan cuaca, dan mudah dipasang pada beragam tipe atap.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Material | Aluminium & stainless steel\nAplikasi | Atap genteng, metal, beton\nBeban Rancang | $specNote\nKomponen | Rel, klem, braket"],
-    [4, 'Kabel & Konektor Surya', 'product-cables', 'Kabel DC dan konektor khusus sistem tenaga surya.',
-     "<p>Kabel dan konektor yang dirancang untuk aplikasi fotovoltaik di luar ruangan, tahan paparan sinar matahari dan cuaca.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Jenis | Kabel DC & konektor\nAplikasi | Interkoneksi modul dan inverter\nSpesifikasi | $specNote\nKetahanan | Penggunaan luar ruangan"],
-    [5, 'Monitoring System Berbasis Web', 'product-monitoring', 'Platform pemantauan produksi energi dan status sistem secara real-time.',
-     "<p>Dasbor pemantauan yang menampilkan produksi, konsumsi, dan status peralatan sehingga performa sistem mudah dievaluasi dari mana saja.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Tipe | Monitoring berbasis web/aplikasi\nData | Produksi, konsumsi, status perangkat\nKompatibilitas | $specNote\nAkses | Web & mobile"],
-    [5, 'Smart Energy Meter', 'product-meter', 'Meter energi cerdas untuk mengukur dan merekam penggunaan listrik.',
-     "<p>Meter digital untuk memantau pemakaian energi dan mendukung analisis efisiensi bersama sistem monitoring.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Tipe | Meter energi digital\nFungsi | Pengukuran & pencatatan kWh\nKomunikasi | $specNote\nAplikasi | Residensial, komersial"],
-    [6, 'Combiner Box & Proteksi DC', 'product-combiner', 'Kotak penggabung string dengan proteksi arus lebih dan surge pada sisi DC.',
-     "<p>Combiner box menggabungkan beberapa string panel surya dan menyediakan perlindungan pada sisi DC sebelum masuk ke inverter.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Fungsi | Penggabung string & proteksi DC\nProteksi | Breaker, fuse, SPD\nSpesifikasi | $specNote\nEnclosure | Tahan cuaca"],
-    [6, 'Panel Distribusi AC', 'product-distribution', 'Panel distribusi dan proteksi AC untuk integrasi sistem tenaga surya.',
-     "<p>Panel distribusi dengan MCB dan komponen proteksi untuk mengamankan sisi AC dan mendistribusikan daya ke beban.</p><p><em>Deskripsi ini adalah contoh. Ganti dengan informasi produk resmi melalui admin.</em></p>",
-     "Fungsi | Distribusi & proteksi AC\nKomponen | MCB, MCCB, busbar\nSpesifikasi | $specNote\nAplikasi | Komersial, industri"],
-];
 $productRows = []; $productImages = [];
-foreach ($products as $i => $p) {
-    $productRows[] = ['category_id' => $p[0], 'name' => $p[1], 'slug' => slugify($p[1]), 'short_description' => $p[3], 'description' => $p[4], 'specifications' => $p[5],
-        'image' => $P . $p[2] . '.svg', 'is_featured' => $i < 8 ? 1 : 0, 'is_active' => 1, 'is_dummy' => 1, 'sort_order' => $i + 1];
-    $productImages[] = ['product_id' => $i + 1, 'image' => $P . $p[2] . '.svg', 'caption' => $p[1], 'sort_order' => 1];
+
+// SolaX and Jinko: real products, each linked to its official datasheet
+$catIds = array_flip(array_column($productCategories, 'slug'));
+foreach (['SolaX' => 'solax', 'Jinko' => 'jinko'] as $brand => $file) foreach (require __DIR__ . "/data/$file-products.php" as $p) {
+    $productRows[] = ['category_id' => $catIds[$p['category']] + 1, 'name' => $p['name'], 'slug' => slugify($p['name']), 'short_description' => $p['short'],
+        'description' => '<p>' . $p['short'] . '</p><ul><li>' . implode('</li><li>', $p['points']) . '</li></ul><p>Spesifikasi lengkap tiap model tersedia di datasheet resmi ' . $brand . '.</p>',
+        'specifications' => $p['specs'], 'image' => $P . $p['image'] . '.svg', 'datasheet' => $p['datasheet'], 'is_featured' => (int)$p['featured'], 'is_active' => 1, 'is_dummy' => 0, 'sort_order' => count($productRows) + 1];
 }
+
+// photos: assets/images/products/<slug>-<n>.webp (1 = main photo); products without one keep the placeholder
+foreach ($productRows as $i => &$r) {
+    $photos = array_map(fn($f) => 'assets/images/products/' . basename($f), glob(__DIR__ . '/../assets/images/products/' . $r['slug'] . '-[0-9].webp') ?: []);
+    $r['image'] = $photos[0] ?? $r['image'];
+    foreach ($photos ?: [$r['image']] as $n => $img) $productImages[] = ['product_id' => $i + 1, 'image' => $img, 'caption' => $r['name'], 'sort_order' => $n + 1];
+}
+unset($r);
 
 /* ------------------------------------------------------------------ portfolio */
 $pfCats = ['Komersial & Industri', 'Utilitas', 'Residensial', 'Off-Grid & Hybrid', 'Energy Storage'];

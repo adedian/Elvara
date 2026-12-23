@@ -55,6 +55,7 @@ $wa = wa_number() !== '';
           </ul>
         <?php endif; ?>
         <div class="pd__actions" data-reveal>
+          <?= product_datasheet_link($p, 'btn btn--navy') ?>
           <a class="btn <?= $wa ? 'btn--wa' : 'btn--primary' ?>" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message', '', 18) ?> Tanyakan produk</a>
           <a class="btn btn--outline" href="<?= e(url('hubungi-kami?produk=' . urlencode($p['slug']))) ?>">Minta penawaran <?= icon('arrow-right', '', 18) ?></a>
         </div>

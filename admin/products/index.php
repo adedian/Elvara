@@ -25,6 +25,7 @@ crud_run([
         ['name' => 'short_description', 'label' => 'Deskripsi Singkat', 'type' => 'textarea', 'rows' => 3, 'max' => 400, 'group' => 'Informasi Produk'],
         ['name' => 'description', 'label' => 'Deskripsi Lengkap', 'type' => 'richtext', 'group' => 'Informasi Produk'],
         ['name' => 'specifications', 'label' => 'Spesifikasi', 'type' => 'lines', 'rows' => 8, 'group' => 'Spesifikasi', 'hint' => 'Satu spesifikasi per baris dengan format: Label | Nilai. Isi hanya data yang benar-benar tersedia dari produsen/datasheet.'],
+        ['name' => 'datasheet', 'label' => 'Datasheet (PDF)', 'type' => 'document', 'folder' => 'datasheets', 'max' => 255, 'group' => 'Datasheet', 'hint' => 'Unggah file PDF atau tempel tautan PDF resmi dari produsen. Bila kosong, tombol di website menjadi “Minta datasheet”.'],
         ['name' => 'seo_title', 'label' => 'SEO Title', 'type' => 'text', 'max' => 180, 'group' => 'SEO'],
         ['name' => 'seo_description', 'label' => 'SEO Description', 'type' => 'textarea', 'rows' => 3, 'max' => 320, 'group' => 'SEO'],
         ['name' => 'is_active', 'label' => 'Tampilkan di website', 'type' => 'bool', 'default' => 1, 'side' => true, 'group' => 'Publikasi'],

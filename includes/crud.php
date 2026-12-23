@@ -3,7 +3,7 @@
  * ELVARA — config-driven CRUD engine for the admin panel.
  *
  * A module (services, products, …) is described by a config array and run with crud_run($cfg).
- * Supported field types: text, textarea, richtext, number, select, bool, image, slug, datetime, icon, lines.
+ * Supported field types: text, textarea, richtext, number, select, bool, image, document (PDF or URL), slug, datetime, icon, lines.
  */
 declare(strict_types=1);
 
@@ -253,6 +253,16 @@ function crud_field(array $f, array $values, array $errors, array $cfg): void
                 . ($val && str_starts_with((string)$val, 'uploads/') ? '<label class="chk"><input type="checkbox" name="rm_' . $n . '" value="1"> Hapus gambar ini</label>' : '')
                 . '</div>' . $hint . $errh . '</div>';
             return;
+        case 'document':
+            $isUrl = (bool)preg_match('#^https?://#i', (string)$val);
+            $isFile = !$isUrl && str_starts_with((string)$val, 'uploads/');
+            echo '<div class="' . $cls . '"><span class="lbl">' . e($f['label']) . '</span>'
+                . ($isUrl || $isFile ? '<p><a href="' . e($isUrl ? (string)$val : url((string)$val)) . '" target="_blank" rel="noopener">' . e(basename((string)parse_url((string)$val, PHP_URL_PATH))) . '</a></p>' : '')
+                . '<label for="' . $id . '">Unggah PDF (maks. ' . round(DOCUMENT_MAX_BYTES / 1048576) . ' MB)</label><input type="file" id="' . $id . '" name="f_' . $n . '" accept="application/pdf">'
+                . ($isFile ? '<label class="chk"><input type="checkbox" name="rm_' . $n . '" value="1"> Hapus file ini</label>' : '')
+                . '<label for="' . $id . '_url" style="margin-top:.8rem">atau tautan PDF</label><input type="url" id="' . $id . '_url" name="' . $n . '" value="' . e($isFile ? '' : (string)$val) . '" maxlength="' . (int)($f['max'] ?? 255) . '" placeholder="https://…" autocomplete="off">'
+                . $hint . $errh . '</div>';
+            return;
         case 'richtext':
             echo '<div class="' . $cls . '">' . $label . '<textarea class="js-rte" id="' . $id . '" name="' . $n . '" rows="12">' . e((string)$val) . '</textarea>' . $hint . $errh . '</div>';
             return;
@@ -333,6 +343,31 @@ function crud_save(array $cfg, int $id): void
                 }
                 if (!empty($f['required']) && empty($data[$n])) {
                     $errors[$n] = $f['label'] . ' wajib diunggah.';
+                }
+                break;
+            case 'document':
+                $cur = (string)($existing[$n] ?? '');
+                $curFile = str_starts_with($cur, 'uploads/');
+                $s = trim((string)$raw);
+                $data[$n] = $curFile && empty($_POST['rm_' . $n]) ? $cur : null;
+                if (!empty($_FILES['f_' . $n]) && ($_FILES['f_' . $n]['error'] ?? 4) !== UPLOAD_ERR_NO_FILE) {
+                    try {
+                        $p = save_document($_FILES['f_' . $n], $f['folder'] ?? $cfg['folder']);
+                        $uploaded[] = $p;
+                        $data[$n] = $p;
+                    } catch (RuntimeException $ex) {
+                        $errors[$n] = $ex->getMessage();
+                    }
+                } elseif ($s !== '') {
+                    $data[$n] = $s;
+                    if (!preg_match('#^https?://#i', $s) || !filter_var($s, FILTER_VALIDATE_URL)) {
+                        $errors[$n] = 'Tautan datasheet harus berupa URL lengkap (https://…).';
+                    } elseif (mb_strlen($s) > (int)($f['max'] ?? 255)) {
+                        $errors[$n] = 'Tautan datasheet maksimal ' . (int)($f['max'] ?? 255) . ' karakter.';
+                    }
+                }
+                if ($curFile && $data[$n] !== $cur) {
+                    $obsolete[] = $cur;
                 }
                 break;
             case 'richtext':
@@ -489,7 +524,7 @@ function crud_delete(array $cfg, int $id): void
     }
     $files = [];
     foreach ($cfg['fields'] as $f) {
-        if (($f['type'] ?? '') === 'image' && !empty($row[$f['name']])) {
+        if (in_array($f['type'] ?? '', ['image', 'document'], true) && !empty($row[$f['name']])) {
             $files[] = $row[$f['name']];
         }
     }

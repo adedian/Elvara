@@ -49,6 +49,31 @@ function product_inquiry_url(array $p): string
     return $wa !== '' ? $wa : url('hubungi-kami?produk=' . urlencode($p['slug']));
 }
 
+/** Public URL of a product datasheet, or '' when none is set (or the uploaded file is missing). */
+function product_datasheet_url(array $p): string
+{
+    $d = trim((string)($p['datasheet'] ?? ''));
+    if (preg_match('#^https?://#i', $d)) {
+        return $d;
+    }
+    return str_starts_with($d, 'uploads/') && !str_contains($d, '..') && is_file(ELVARA_ROOT . '/' . $d) ? url($d) : '';
+}
+
+/** Datasheet button: downloads the PDF, or asks the team for it when the product has none yet. */
+function product_datasheet_link(array $p, string $class, bool $short = false, int $size = 18): string
+{
+    $url = product_datasheet_url($p);
+    if ($url !== '') {
+        $external = (bool)preg_match('#^https?://#i', $url);
+        $attr = $external ? ' target="_blank" rel="noopener"' : ' download="' . e('datasheet-' . $p['slug'] . '.pdf') . '"';
+        return '<a class="' . e($class) . '" href="' . e($url) . '"' . $attr . ' aria-label="' . e('Download datasheet ' . $p['name'] . ' (PDF)') . '">'
+            . icon('download', '', $size) . ($short ? ' Datasheet' : ' Download datasheet') . '</a>';
+    }
+    $wa = wa_link('Halo Elvara, saya ingin meminta datasheet produk: ' . $p['name'] . ' (' . abs_url('produk/' . $p['slug']) . ')');
+    return '<a class="' . e($class) . '" href="' . e($wa !== '' ? $wa : url('hubungi-kami?produk=' . urlencode($p['slug']))) . '"' . ($wa !== '' ? ' target="_blank" rel="noopener"' : '') . '>'
+        . icon('file-text', '', $size) . ' Minta datasheet</a>';
+}
+
 function render_product_card(array $p, array $o = []): void
 {
     $specs = array_slice(parse_lines($p['specifications'] ?? '', 2), 0, 2);
@@ -68,6 +93,7 @@ function render_product_card(array $p, array $o = []): void
     <?php endif; ?>
     <div class="pcard__actions">
       <a class="link-arrow" href="<?= e(url('produk/' . $p['slug'])) ?>">Detail produk <?= icon('arrow-right', '', 16) ?></a>
+      <?= product_datasheet_link($p, 'link-arrow', true, 16) ?>
       <a class="link-arrow" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message') ?> Tanyakan</a>
     </div>
   </div>

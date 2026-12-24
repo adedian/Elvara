@@ -17,16 +17,14 @@ $logoDark = setting('logo', 'assets/images/brand/elvara-logo.png');
 $logoLight = setting('logo_light', 'assets/images/brand/elvara-logo-light.png');
 $favicon = setting('favicon', 'assets/images/brand/favicon-256.png');
 $css = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/style.min.css') ? 'assets/dist/style.min.css' : 'assets/css/style.css';
-$navServices = get_services(8);
 $navCats = get_product_categories();
 $menu = [
     ['key' => 'home', 'label' => 'Home', 'href' => ''],
     ['key' => 'about', 'label' => 'Tentang Kami', 'href' => 'tentang-kami'],
-    ['key' => 'services', 'label' => 'Layanan', 'href' => 'layanan', 'dd' => 'services'],
     ['key' => 'products', 'label' => 'Produk', 'href' => 'produk', 'dd' => 'products'],
     ['key' => 'contact', 'label' => 'Hubungi Kami', 'href' => 'hubungi-kami'],
-    ['key' => 'portfolio', 'label' => 'Portofolio', 'href' => 'portfolio'],
-    ['key' => 'blog', 'label' => 'Blog', 'href' => 'blog'],
+    ['key' => 'portfolio', 'label' => 'Project', 'href' => 'portfolio'],
+    ['key' => 'blog', 'label' => 'Artikel', 'href' => 'blog'],
 ];
 ?>
 <!DOCTYPE html>
@@ -82,11 +80,7 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
         <?php foreach ($menu as $m): $active = $navKey === $m['key']; ?>
           <li class="nav__item<?= !empty($m['dd']) ? ' has-dropdown' : '' ?>">
             <a class="nav__link<?= $active ? ' is-active' : '' ?>" href="<?= e(url($m['href'])) ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?><?= !empty($m['dd']) ? icon('chevron-down') : '' ?></a>
-            <?php if (($m['dd'] ?? '') === 'services' && $navServices): ?>
-              <ul class="dropdown dropdown--wide">
-                <?php foreach ($navServices as $s): ?><li><a href="<?= e(url('layanan/' . $s['slug'])) ?>"><span class="ico"><?= icon($s['icon'] ?: 'sun') ?></span><?= e($s['title']) ?></a></li><?php endforeach; ?>
-              </ul>
-            <?php elseif (($m['dd'] ?? '') === 'products' && $navCats): ?>
+            <?php if (($m['dd'] ?? '') === 'products' && $navCats): ?>
               <ul class="dropdown">
                 <?php foreach ($navCats as $c): ?><li><a href="<?= e(url('produk?kategori=' . $c['slug'])) ?>"><span class="ico"><?= icon($c['icon'] ?: 'box') ?></span><?= e($c['name']) ?></a></li><?php endforeach; ?>
               </ul>
@@ -106,7 +100,7 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
   <a class="mnav__logo" href="<?= e(url()) ?>"><img src="<?= e(media($logoLight, 'assets/images/brand/elvara-logo-light.png')) ?>" alt="<?= e($siteName) ?>" width="150" height="46"></a>
   <ul class="mnav__list">
     <?php foreach ($menu as $i => $m): $active = $navKey === $m['key'];
-        $subs = ($m['dd'] ?? '') === 'services' ? array_map(fn($s) => [$s['title'], 'layanan/' . $s['slug']], $navServices) : (($m['dd'] ?? '') === 'products' ? array_map(fn($c) => [$c['name'], 'produk?kategori=' . $c['slug']], $navCats) : []); ?>
+        $subs = ($m['dd'] ?? '') === 'products' ? array_map(fn($c) => [$c['name'], 'produk?kategori=' . $c['slug']], $navCats) : []; ?>
       <li class="mnav__item">
         <div class="mnav__row">
           <a class="mnav__link<?= $active ? ' is-active' : '' ?>" style="--i:<?= $i ?>" href="<?= e(url($m['href'])) ?>"><?= e($m['label']) ?></a>

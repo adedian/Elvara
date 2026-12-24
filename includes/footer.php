@@ -3,7 +3,6 @@
 <?php
 $siteName = setting('site_name', 'Elvara');
 $logoLight = setting('logo_light', 'assets/images/brand/elvara-logo-light.png');
-$navServices = $navServices ?? get_services(8);
 $addr = setting('address');
 $mail = setting('email');
 $phone = setting('phone');
@@ -23,17 +22,10 @@ $js = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/app.min.js') ? 'assets/di
       <h4>Navigasi</h4>
       <ul class="footer__links">
         <li><a href="<?= e(url('tentang-kami')) ?>">Tentang Kami</a></li>
-        <li><a href="<?= e(url('layanan')) ?>">Layanan</a></li>
         <li><a href="<?= e(url('produk')) ?>">Produk</a></li>
         <li><a href="<?= e(url('hubungi-kami')) ?>">Hubungi Kami</a></li>
-        <li><a href="<?= e(url('portfolio')) ?>">Portofolio</a></li>
-        <li><a href="<?= e(url('blog')) ?>">Blog</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Layanan</h4>
-      <ul class="footer__links">
-        <?php foreach (array_slice($navServices, 0, 6) as $s): ?><li><a href="<?= e(url('layanan/' . $s['slug'])) ?>"><?= e($s['title']) ?></a></li><?php endforeach; ?>
+        <li><a href="<?= e(url('portfolio')) ?>">Project</a></li>
+        <li><a href="<?= e(url('blog')) ?>">Artikel</a></li>
       </ul>
     </div>
     <div>

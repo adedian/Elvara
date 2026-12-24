@@ -32,7 +32,7 @@ require ELVARA_ROOT . '/includes/header.php';
   <div class="banner__bg" data-parallax="0.12"><?= img_tag($b['thumbnail'], '', ['lazy' => false, 'priority' => true, 'w' => 1600, 'h' => 1000]) ?></div>
   <div class="container">
     <div class="banner__inner">
-      <nav aria-label="Breadcrumb" data-hero-fade><ol class="breadcrumb"><li><a href="<?= e(url()) ?>">Beranda</a></li><li><a href="<?= e(url('blog')) ?>">Blog</a></li><li aria-current="page"><?= e(mb_strimwidth($b['title'], 0, 48, '…')) ?></li></ol></nav>
+      <nav aria-label="Breadcrumb" data-hero-fade><ol class="breadcrumb"><li><a href="<?= e(url()) ?>">Beranda</a></li><li><a href="<?= e(url('blog')) ?>">Artikel</a></li><li aria-current="page"><?= e(mb_strimwidth($b['title'], 0, 48, '…')) ?></li></ol></nav>
       <?php if ($b['category_name']): ?><a class="eyebrow" data-hero-fade href="<?= e(url('blog?kategori=' . $b['category_slug'])) ?>"><?= e($b['category_name']) ?></a><?php endif; ?>
       <h1 data-split><?= e($b['title']) ?></h1>
       <div class="article__meta" data-hero-fade>

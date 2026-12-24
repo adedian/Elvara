@@ -1,9 +1,8 @@
 <?php
-/** Homepage — storytelling sequence: hero → intro → stats → services → products → why → portfolio → blog → CTA */
+/** Homepage — storytelling sequence: hero → intro → stats → products → why → portfolio → blog → CTA */
 $siteName = setting('site_name', 'Elvara');
 page_meta(['title' => '', 'nav' => 'home', 'body_class' => 'page-home']);
 
-$services = get_services(8);
 $productCats = get_product_categories();
 $products = get_products(['featured' => 1], 8) ?: get_products([], 8);
 $pfAll = get_portfolios(6, null, true);
@@ -15,13 +14,6 @@ $commit = parse_lines($intro['items'], 3);
 
 $prodCatSlugs = array_unique(array_filter(array_column($products, 'category_slug')));
 $pfCatSlugs = array_unique(array_filter(array_column($pfAll, 'category_slug')));
-$chipMap = ['solar-pv-system' => 'Solar PV', 'on-grid-solar-system' => 'On-Grid', 'off-grid-solar-system' => 'Off-Grid', 'hybrid-solar-system' => 'Hybrid', 'energy-storage-solution' => 'Storage'];
-$chips = [];
-foreach ($services as $s) {
-    if (isset($chipMap[$s['slug']])) {
-        $chips[] = [$chipMap[$s['slug']], 'layanan/' . $s['slug']];
-    }
-}
 require ELVARA_ROOT . '/includes/header.php';
 ?>
 
@@ -35,14 +27,9 @@ require ELVARA_ROOT . '/includes/header.php';
       <p class="hero__sub"><?= e(setting('hero_subheadline')) ?></p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>"><?= e(setting('hero_cta_primary', 'Konsultasi sekarang')) ?> <?= icon('arrow-right', '', 18) ?></a>
-        <a class="btn btn--ghost-light" href="#solusi"><?= e(setting('hero_cta_secondary', 'Jelajahi solusi kami')) ?></a>
+        <a class="btn btn--ghost-light" href="#produk"><?= e(setting('hero_cta_secondary', 'Jelajahi solusi kami')) ?></a>
       </div>
     </div>
-    <?php if ($chips): ?>
-      <nav class="hero__index" aria-label="Pintasan layanan">
-        <?php foreach ($chips as $c): ?><a href="<?= e(url($c[1])) ?>"><?= e($c[0]) ?> <?= icon('arrow-up-right', '', 16) ?></a><?php endforeach; ?>
-      </nav>
-    <?php endif; ?>
   </div>
 </section>
 
@@ -90,42 +77,6 @@ require ELVARA_ROOT . '/includes/header.php';
 </section>
 <?php endif; ?>
 
-<!-- ============ SERVICES ============ -->
-<section class="section section--white" id="solusi" aria-labelledby="svc-title">
-  <div class="container">
-    <div class="section-head section-head--split">
-      <div>
-        <span class="eyebrow" data-reveal>Layanan Kami</span>
-        <h2 id="svc-title" class="h-1" data-split>Solusi tenaga surya dari awal sampai akhir</h2>
-      </div>
-      <div>
-        <p class="lead" data-reveal>Mulai dari konsultasi sampai perawatan, semuanya bisa Anda percayakan kepada kami, disesuaikan dengan kebutuhan dan kondisi lokasi.</p>
-        <p style="margin-top:1.4rem" data-reveal><a class="link-arrow" href="<?= e(url('layanan')) ?>">Lihat semua layanan <?= icon('arrow-right', '', 18) ?></a></p>
-      </div>
-    </div>
-    <div class="svx" data-svx>
-      <div class="svx__preview" aria-hidden="true">
-        <?php foreach ($services as $i => $s): ?><?= img_tag($s['image'], '', ['w' => 900, 'h' => 1100, 'class' => $i === 0 ? 'is-active' : '']) ?><?php endforeach; ?>
-      </div>
-      <ol class="svx__list">
-        <?php foreach ($services as $i => $s): ?>
-          <li>
-            <a class="svx__row<?= $i === 0 ? ' is-active' : '' ?>" href="<?= e(url('layanan/' . $s['slug'])) ?>" data-svx-row>
-              <span class="svx__no"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-              <span>
-                <span class="svx__title"><?= e($s['title']) ?><?php if (!empty($s['is_dummy'])): ?> <span class="svx__tag">Contoh</span><?php endif; ?></span>
-                <span class="svx__desc"><?= e($s['short_description']) ?></span>
-                <span class="svx__thumb"><?= img_tag($s['image'], '', ['w' => 640, 'h' => 360]) ?></span>
-              </span>
-              <?= icon('arrow-up-right', '', 22) ?>
-            </a>
-          </li>
-        <?php endforeach; ?>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <!-- ============ PRODUCTS ============ -->
 <?php if ($products): ?>
 <section class="section" id="produk" aria-labelledby="prod-title">
@@ -170,10 +121,10 @@ require ELVARA_ROOT . '/includes/header.php';
   <div class="container">
     <div class="section-head section-head--split">
       <div>
-        <span class="eyebrow" data-reveal>Portofolio</span>
+        <span class="eyebrow" data-reveal>Project</span>
         <h2 id="pf-title" class="h-1" data-split>Proyek yang kami wujudkan</h2>
       </div>
-      <ul class="pills" aria-label="Filter kategori portofolio" data-filter="#home-portfolio" data-filter-grid data-reveal>
+      <ul class="pills" aria-label="Filter kategori project" data-filter="#home-portfolio" data-filter-grid data-reveal>
         <li><button class="pill is-active" type="button" data-filter-value="*">Semua</button></li>
         <?php foreach (get_portfolio_categories() as $c): if (!in_array($c['slug'], $pfCatSlugs, true)) continue; ?>
           <li><button class="pill" type="button" data-filter-value="<?= e($c['slug']) ?>"><?= e($c['name']) ?></button></li>

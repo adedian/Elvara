@@ -436,7 +436,7 @@ html.menu-open .mnav { opacity: 1; visibility: visible; transform: none; transit
 .footer__legal { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; list-style: none; }
 .footer__legal a:hover { color: #fff; }
 @media (min-width: 700px) { .footer__main { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1060px) { .footer__main { grid-template-columns: 1.5fr .8fr 1fr 1.2fr; } }
+@media (min-width: 1060px) { .footer__main { grid-template-columns: 1.7fr .9fr 1.4fr; } }
 .fab { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 900; display: grid; gap: .5rem; justify-items: end; }
 .fab a, .fab button { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--shadow); }
 .fab__wa { background: #25D366; color: #fff; transition: opacity .3s, visibility .3s; }

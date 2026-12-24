@@ -18,7 +18,7 @@ page_meta([
     ]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner($p['title'], $p['category_name'] ?: 'Portofolio', $p['short_description'], $p['cover_image'], [['Beranda', url()], ['Portofolio', url('portfolio')], [$p['title'], null]]);
+render_page_banner($p['title'], $p['category_name'] ?: 'Project', $p['short_description'], $p['cover_image'], [['Beranda', url()], ['Project', url('portfolio')], [$p['title'], null]]);
 ?>
 <section class="section" style="padding-top:0">
   <div class="container">

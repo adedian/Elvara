@@ -14,14 +14,14 @@ foreach ($cats as $c) {
     }
 }
 page_meta([
-    'title' => $curCat ? $curCat['name'] . ' — Blog' : 'Blog',
+    'title' => $curCat ? $curCat['name'] . ' — Artikel' : 'Artikel',
     'description' => 'Artikel dan wawasan seputar tenaga surya, energi terbarukan, penyimpanan energi, dan tips perawatan sistem PLTS dari Elvara.',
     'nav' => 'blog',
     'image' => setting('banner_blog'),
     'noindex' => $q !== '' || $pg['page'] > 1,
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Blog & Wawasan', 'Artikel', 'Artikel, panduan, dan kabar terbaru seputar energi terbarukan.', setting('banner_blog'), [['Beranda', url()], ['Blog', null]]);
+render_page_banner('Artikel', 'Wawasan', 'Artikel, panduan, dan kabar terbaru seputar energi terbarukan.', setting('banner_blog'), [['Beranda', url()], ['Artikel', null]]);
 ?>
 <section class="section">
   <div class="container">

@@ -14,7 +14,7 @@ uploads/*/*
 
 # Build output & caches
 node_modules/
-vendor/
+/vendor/
 *.log
 cache/
 

@@ -7,6 +7,7 @@ declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
 require __DIR__ . '/includes/repository.php';
 require __DIR__ . '/includes/components.php';
+require __DIR__ . '/includes/tracking.php';
 
 function render_page(string $page, array $vars = []): never
 {

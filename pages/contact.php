@@ -80,6 +80,7 @@ if (is_post()) {
         ]);
         old_clear();
         unset($_SESSION['_errors']);
+        $_SESSION['_lead'] = $productId ? 'product' : 'contact'; // dibaca sekali setelah redirect untuk GA4 / Meta Pixel
         flash('success', 'Terima kasih! Pesan Anda telah terkirim. Tim Elvara akan segera menghubungi Anda.');
     } catch (Throwable $e) {
         error_log('[Elvara] contact insert failed: ' . $e->getMessage());
@@ -91,7 +92,8 @@ if (is_post()) {
 
 /* ---------- render ---------- */
 $errors = $_SESSION['_errors'] ?? [];
-unset($_SESSION['_errors']);
+$lead = $_SESSION['_lead'] ?? '';
+unset($_SESSION['_errors'], $_SESSION['_lead']);
 $val = fn(string $k) => old($k, $prefill[$k] ?? '');
 $productId = old('product_id', $prefill['product_id']);
 $ts = (string)time();
@@ -104,6 +106,7 @@ page_meta([
     'description' => 'Hubungi tim Elvara untuk konsultasi solusi energi terbarukan dan tenaga surya, atau tanyakan informasi produk dan layanan kami.',
     'nav' => 'contact',
     'image' => setting('banner_contact'),
+    'track_lead' => $lead,
     'schema' => [['@context' => 'https://schema.org', '@type' => 'ContactPage', 'name' => 'Hubungi Elvara', 'url' => abs_url('hubungi-kami')]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';

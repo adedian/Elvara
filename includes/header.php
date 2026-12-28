@@ -65,6 +65,7 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
     'sameAs' => array_values(array_map(fn($s) => $s['url'], social_links())) ?: null,
 ])) ?>
 <?php foreach ($meta['schema'] ?? [] as $sc) { echo json_ld($sc); } ?>
+<?php render_tracking_head($meta['track_lead'] ?? ''); ?>
 </head>
 <body class="<?= e($meta['body_class'] ?? '') ?>" data-base="<?= e(BASE_PATH) ?>">
 <a class="skip-link" href="#main">Lewati ke konten utama</a>

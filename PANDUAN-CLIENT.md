@@ -98,6 +98,7 @@ Masuk ke admin, lalu:
 2. **Tentang Kami**: profil perusahaan, visi, misi, nilai inti, angka statistik. Semua angka bawaan hanya contoh.
 3. **Layanan, Produk, Portfolio, Blog**: ganti konten contoh (berlabel "Contoh") dengan konten asli. Hapus atau nonaktifkan yang tidak dipakai.
 4. **Pesan Masuk**: pesan dari formulir kontak masuk ke sini.
+5. **Pengaturan Website › Marketing**: isi ID Google Analytics 4, ID Meta Pixel, serta kode verifikasi Search Console dan domain Meta. Data baru dikirim bila `.env` berisi `APP_ENV=production`; di komputer lokal pelacakan sengaja mati. Setelah aktif, cantumkan pemakaian cookie Google dan Meta di Privacy Policy (tab **Footer & Legal**).
 
 ### C3. Deploy ke Hosting (cPanel)
 

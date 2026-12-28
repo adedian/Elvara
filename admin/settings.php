@@ -1,10 +1,11 @@
 <?php
 require dirname(__DIR__) . '/includes/bootstrap.php';
 require ELVARA_ROOT . '/includes/admin_ui.php';
+require ELVARA_ROOT . '/includes/tracking.php';
 require_admin();
 
 $B = 'assets/images/placeholders/';
-/** type: text | email | url | textarea | richtext | image | bool | phone | maps  ·  image: folder, variant, default, max_w */
+/** type: text | email | url | textarea | richtext | image | bool | phone | maps | code  ·  image: folder, variant, default, max_w  ·  code: pattern, example */
 $tabs = [
     'general' => ['label' => 'Umum & Logo', 'group' => 'general', 'fields' => [
         'site_name' => ['Nama Perusahaan', 'text', 'max' => 120, 'required' => true],
@@ -50,6 +51,12 @@ $tabs = [
         'default_meta_title' => ['Meta Title default', 'text', 'max' => 180],
         'default_meta_description' => ['Meta Description default', 'textarea', 'max' => 320],
         'og_image' => ['Gambar Open Graph default', 'image', 'folder' => 'brand', 'default' => 'assets/images/brand/og-default.jpg', 'max_w' => 1200, 'hint' => 'Rasio 1200×630 untuk pratinjau media sosial.'],
+    ]],
+    'marketing' => ['label' => 'Marketing', 'group' => 'marketing', 'fields' => [
+        'ga4_id' => ['Google Analytics 4 — Measurement ID', 'code', 'pattern' => TRACKING_PATTERNS['ga4_id'], 'example' => 'G-XXXXXXXXXX', 'hint' => 'Google Analytics › Admin › Data streams › Web. Mencatat pengunjung, klik WhatsApp/email/telepon, dan formulir terkirim.'],
+        'meta_pixel_id' => ['Meta Pixel ID (Facebook & Instagram Ads)', 'code', 'pattern' => TRACKING_PATTERNS['meta_pixel_id'], 'example' => '123456789012345', 'hint' => 'Meta Events Manager › Data sources. Dipakai untuk mengukur hasil iklan Facebook dan Instagram.'],
+        'google_site_verification' => ['Kode verifikasi Google Search Console', 'code', 'pattern' => TRACKING_PATTERNS['google_site_verification'], 'example' => 'kode dari metode “HTML tag”', 'hint' => 'Search Console › Verify ownership › HTML tag. Boleh tempel seluruh tag <meta>.'],
+        'meta_domain_verification' => ['Kode verifikasi domain Meta', 'code', 'pattern' => TRACKING_PATTERNS['meta_domain_verification'], 'example' => 'kode dari “Add a meta-tag”', 'hint' => 'Meta Business Settings › Brand safety › Domains. Boleh tempel seluruh tag <meta>.'],
     ]],
     'footer' => ['label' => 'Footer & Legal', 'group' => 'footer', 'fields' => [
         'footer_description' => ['Deskripsi footer', 'textarea', 'max' => 400],
@@ -119,6 +126,14 @@ if (is_post()) {
                         $errors[] = $label . ' harus berupa URL embed dari Google Maps atau OpenStreetMap (https).';
                     }
                 }
+                if ($type === 'code' && $s !== '') {
+                    if (preg_match('/<meta[^>]+content=["\']([^"\']+)["\']/i', $s, $mm)) {
+                        $s = trim(html_entity_decode($mm[1]));
+                    }
+                    if (!preg_match($f['pattern'], $s)) {
+                        $errors[] = $label . ' tidak sesuai format. Contoh: ' . $f['example'] . '.';
+                    }
+                }
                 $new[$k] = $s;
         }
     }
@@ -163,6 +178,11 @@ admin_errors_summary($errors);
   <?= csrf_field() ?>
   <section class="card" style="max-width:920px">
     <h2 class="card__title"><?= e($def['label']) ?></h2>
+    <?php if ($tab === 'marketing'): ?>
+      <div class="alert alert--<?= tracking_live() ? 'info' : 'warn' ?>"><div><?= tracking_live()
+          ? 'Pelacakan aktif untuk setiap ID yang diisi. Cantumkan pemakaian cookie Google dan Meta di <a href="' . e(url('admin/settings.php?tab=footer')) . '">Privacy Policy</a>.'
+          : '<strong>Situs ini berjalan dalam mode lokal, jadi data belum dikirim.</strong> ID boleh diisi sekarang. Pelacakan menyala setelah situs online dengan <code>APP_ENV=production</code> di file <code>.env</code>.' ?></div></div>
+    <?php endif; ?>
     <?php foreach ($def['fields'] as $k => $f): [$label, $type] = $f; $v = $values[$k]; $hint = $f['hint'] ?? ''; ?>
       <?php if ($type === 'image'): admin_image_input($k, $label, $v, $hint, $f['variant'] ?? ''); continue; endif; ?>
       <?php if ($type === 'bool'): ?>
@@ -172,7 +192,7 @@ admin_errors_summary($errors);
       <div class="field"><label for="<?= e($k) ?>"><?= e($label) ?><?= !empty($f['required']) ? ' <span class="req">*</span>' : '' ?></label>
         <?php if ($type === 'textarea' || $type === 'maps'): ?><textarea id="<?= e($k) ?>" name="<?= e($k) ?>" rows="<?= $type === 'maps' ? 3 : 3 ?>"<?= !empty($f['max']) ? ' data-counter="' . (int)$f['max'] . '"' : '' ?>><?= e($v) ?></textarea>
         <?php elseif ($type === 'richtext'): ?><textarea class="js-rte" id="<?= e($k) ?>" name="<?= e($k) ?>" rows="12"><?= e($v) ?></textarea>
-        <?php else: ?><input type="<?= $type === 'email' ? 'email' : ($type === 'url' ? 'url' : ($type === 'phone' ? 'tel' : 'text')) ?>" id="<?= e($k) ?>" name="<?= e($k) ?>" value="<?= e($v) ?>"<?= !empty($f['max']) ? ' maxlength="' . (int)$f['max'] . '"' : '' ?>><?php endif; ?>
+        <?php else: ?><input type="<?= $type === 'email' ? 'email' : ($type === 'url' ? 'url' : ($type === 'phone' ? 'tel' : 'text')) ?>" id="<?= e($k) ?>" name="<?= e($k) ?>" value="<?= e($v) ?>"<?= !empty($f['max']) ? ' maxlength="' . (int)$f['max'] . '"' : '' ?><?= $type === 'code' ? ' placeholder="' . e($f['example']) . '" autocomplete="off" spellcheck="false"' : '' ?>><?php endif; ?>
         <?php if ($hint): ?><div class="hint"><?= e($hint) ?></div><?php endif; ?></div>
     <?php endforeach; ?>
   </section>

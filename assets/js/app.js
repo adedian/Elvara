@@ -249,6 +249,15 @@
     });
   });
 
+  /* ------------------------------------------------------------ Contact clicks -> GA4 / Meta Pixel (no-op until the tags are loaded) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null; if (!a) { return; }
+    var m = /^(?:https:\/\/wa\.me\/\d|(mailto|tel):)/.exec(a.getAttribute('href')); if (!m) { return; }
+    var method = m[1] === 'mailto' ? 'email' : m[1] === 'tel' ? 'phone' : 'whatsapp';
+    if (window.gtag) { window.gtag('event', 'contact_click', { method: method }); }
+    if (window.fbq) { window.fbq('track', 'Contact', { content_category: method }); }
+  });
+
   /* ------------------------------------------------------------ Toasts auto-dismiss */
   $$('.toast').forEach(function (t, i) { setTimeout(function () { t.style.transition = 'opacity .6s, transform .6s'; t.style.opacity = 0; t.style.transform = 'translateY(12px)'; setTimeout(function () { t.remove(); }, 700); }, 7000 + i * 600); });
   if (location.hash === '#form') { var fc = $('#form'); if (fc && $('.toast, .alert--error')) { setTimeout(function () { fc.scrollIntoView({ block: 'center' }); }, 300); } }

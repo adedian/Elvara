@@ -18,6 +18,26 @@ function img_tag(?string $path, string $alt, array $o = []): string
     return '<img ' . $attr . '>';
 }
 
+/** Gambar yang diunggah lewat admin, atau '' bila masih ilustrasi bawaan. */
+function custom_media(?string $path): string
+{
+    $path = trim((string)$path);
+    return $path === '' || str_starts_with($path, 'assets/images/placeholders/') ? '' : $path;
+}
+
+/** Kotak pencarian katalog. */
+function render_product_search(string $id, string $placeholder = 'Cari produk…', string $class = 'search', string $value = '', array $keep = []): void
+{
+    ?>
+<form class="<?= e($class) ?>" action="<?= e(url('produk')) ?>" method="get" role="search">
+  <?php foreach (array_filter($keep) as $k => $v): ?><input type="hidden" name="<?= e($k) ?>" value="<?= e($v) ?>"><?php endforeach; ?>
+  <label class="sr-only" for="<?= e($id) ?>">Cari produk</label>
+  <input id="<?= e($id) ?>" type="search" name="q" value="<?= e($value) ?>" placeholder="<?= e($placeholder) ?>" maxlength="80">
+  <button type="submit" aria-label="Cari"><?= icon('search', '', 20) ?></button>
+</form>
+    <?php
+}
+
 function render_page_banner(string $title, string $eyebrow = '', string $sub = '', ?string $image = null, array $crumbs = []): void
 {
     $crumbs = $crumbs ?: [['Beranda', url()], [$title, null]];
@@ -44,7 +64,7 @@ function render_page_banner(string $title, string $eyebrow = '', string $sub = '
 
 function product_inquiry_url(array $p): string
 {
-    $msg = 'Halo Elvara, saya ingin menanyakan produk: ' . $p['name'] . ' (' . abs_url('produk/' . $p['slug']) . ')';
+    $msg = 'Halo Elvara, saya ingin menanyakan harga dan ketersediaan: ' . $p['name'] . ' (' . abs_url('produk/' . $p['slug']) . ')';
     $wa = wa_link($msg);
     return $wa !== '' ? $wa : url('hubungi-kami?produk=' . urlencode($p['slug']));
 }
@@ -76,7 +96,8 @@ function product_datasheet_link(array $p, string $class, bool $short = false, in
 
 function render_product_card(array $p, array $o = []): void
 {
-    $specs = array_slice(parse_lines($p['specifications'] ?? '', 2), 0, 2);
+    $brand = product_brand($p);
+    $specs = array_slice(array_values(array_filter(parse_lines($p['specifications'] ?? '', 2), fn($s) => $s[0] !== 'Merek')), 0, 2);
     $wa = wa_number() !== '';
     ?>
 <article class="pcard" data-cat="<?= e($p['category_slug'] ?? '') ?>">
@@ -85,19 +106,35 @@ function render_product_card(array $p, array $o = []): void
   </a>
   <?= is_dummy_label($p) ?>
   <div class="pcard__body">
-    <?php if (!empty($p['category_name'])): ?><span class="pcard__cat"><?= e($p['category_name']) ?></span><?php endif; ?>
+    <span class="pcard__cat"><?php if ($brand !== ''): ?><b><?= e($brand) ?></b><?php endif; ?><?= e($p['category_name'] ?? '') ?></span>
     <h3><a href="<?= e(url('produk/' . $p['slug'])) ?>"><?= e($p['name']) ?></a></h3>
-    <p class="pcard__desc"><?= e($p['short_description']) ?></p>
     <?php if ($specs): ?>
       <ul class="pcard__specs"><?php foreach ($specs as $sp): ?><li><span><?= e($sp[0]) ?></span><b><?= e($sp[1]) ?></b></li><?php endforeach; ?></ul>
-    <?php endif; ?>
+    <?php else: ?><p class="pcard__desc"><?= e($p['short_description']) ?></p><?php endif; ?>
     <div class="pcard__actions">
-      <a class="link-arrow" href="<?= e(url('produk/' . $p['slug'])) ?>">Detail produk <?= icon('arrow-right', '', 16) ?></a>
-      <?= product_datasheet_link($p, 'link-arrow', true, 16) ?>
-      <a class="link-arrow" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message') ?> Tanyakan</a>
+      <a class="btn btn--primary btn--sm" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message', '', 17) ?> Tanya harga</a>
+      <?= product_datasheet_link($p, 'btn btn--outline btn--sm', true, 16) ?>
     </div>
   </div>
 </article>
+    <?php
+}
+
+/** Alur pembelian, dipakai di beranda dan halaman kontak. */
+function render_order_steps(): void
+{
+    $steps = [
+        ['Pilih produk', 'Cari lewat kategori atau merek, lalu cek spesifikasi dan datasheet-nya.', 'search'],
+        ['Kirim kebutuhan', 'Sebutkan tipe dan jumlahnya lewat WhatsApp atau formulir. Daftar material juga boleh.', 'clipboard'],
+        ['Terima penawaran', 'Kami balas dengan harga dan ketersediaan barang.', 'file-text'],
+        ['Pesan barang', 'Setelah cocok, kita sepakati pembayaran dan pengirimannya.', 'box'],
+    ];
+    ?>
+<ol class="order" data-stagger>
+  <?php foreach ($steps as $s): ?>
+    <li><span class="ico"><?= icon($s[2], '', 24) ?></span><h3><?= e($s[0]) ?></h3><p><?= e($s[1]) ?></p></li>
+  <?php endforeach; ?>
+</ol>
     <?php
 }
 
@@ -177,7 +214,7 @@ function render_why_section(array $why, bool $withImage = true): void
         <p class="lead" style="margin-top:1.2rem" data-reveal><?= e($why['content']) ?></p>
         <?php if ($withImage): ?>
         <div class="why__figure img-reveal">
-          <?= img_tag($why['image'], 'Tim engineering Elvara di lapangan', ['w' => 900, 'h' => 720]) ?>
+          <?= img_tag($why['image'], 'Rak gudang berisi komponen PLTS', ['w' => 900, 'h' => 720]) ?>
         </div>
         <?php endif; ?>
       </div>
@@ -203,16 +240,16 @@ function render_cta(): void
     $wa = wa_link();
     ?>
 <section class="cta" aria-labelledby="cta-title">
-  <div class="cta__bg" data-parallax="0.1"><?= img_tag(setting('cta_image'), '', ['fallback' => 'assets/images/placeholders/cta-bg.svg']) ?></div>
+  <div class="cta__bg" data-parallax="0.1"><?= img_tag(setting('cta_image'), '', ['fallback' => 'assets/images/placeholders/warehouse-wide.svg']) ?></div>
   <div class="container">
     <div class="cta__inner">
       <div>
         <span class="eyebrow" data-reveal>Hubungi Elvara</span>
-        <h2 id="cta-title" class="h-1" data-split><?= accent_headline(setting('cta_headline', 'Mari wujudkan masa depan yang lebih berkelanjutan.')) ?></h2>
+        <h2 id="cta-title" class="h-1" data-split><?= accent_headline(setting('cta_headline', 'Punya daftar material? Kirim ke kami.')) ?></h2>
       </div>
       <p class="lead" data-reveal><?= e(setting('cta_text')) ?></p>
       <div class="cta__actions" data-reveal>
-        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Konsultasi sekarang <?= icon('arrow-right', '', 18) ?></a>
+        <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Minta penawaran <?= icon('arrow-right', '', 18) ?></a>
         <?php if ($wa): ?><a class="btn btn--ghost-light" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', '', 18) ?> Chat WhatsApp</a><?php endif; ?>
       </div>
     </div>

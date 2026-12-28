@@ -100,7 +100,7 @@ admin_errors_summary($errors);
     <?php if ($def['items']): ?><div class="field"><label for="items">Daftar Butir</label><textarea id="items" name="items" rows="9" style="font-family:ui-monospace,Consolas,monospace;font-size:.85rem"><?= e((string)$row['items']) ?></textarea>
       <div class="hint"><?= e(str_replace('%ICONS%', $iconHint, $def['items']['hint'])) ?></div></div><?php endif; ?>
     <?php if ($current === 'stats'): ?>
-      <div class="field field--row"><div><label for="stats_is_placeholder">Tandai angka sebagai data contoh</label><div class="hint">Jika aktif, website menampilkan catatan bahwa angka belum final. Matikan setelah diisi data asli.</div></div>
+      <div class="field field--row"><div><label for="stats_is_placeholder">Tandai angka sebagai data contoh</label><div class="hint">Jika aktif, bagian statistik disembunyikan dari beranda. Matikan setelah diisi data asli.</div></div>
         <span class="switch"><input type="checkbox" id="stats_is_placeholder" name="stats_is_placeholder" value="1"<?= setting('stats_is_placeholder', '1') === '1' ? ' checked' : '' ?>><i></i></span></div>
     <?php endif; ?>
     <?php if ($def['image'] || $def['image_secondary']): ?>

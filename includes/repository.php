@@ -54,6 +54,10 @@ function product_filter_sql(array $f, array &$params): string
         $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $f['q']) . '%';
         array_push($params, $like, $like, $like);
     }
+    if (!empty($f['brand'])) {
+        $w .= ' AND p.specifications LIKE ?';
+        $params[] = 'Merek | ' . str_replace(['%', '_'], ['\%', '\_'], $f['brand']) . '%';
+    }
     if (!empty($f['featured'])) {
         $w .= ' AND p.is_featured = 1';
     }
@@ -64,10 +68,18 @@ function product_filter_sql(array $f, array &$params): string
     return $w;
 }
 
+/** Urutan katalog: kunci dari ?urut= => [label, ORDER BY]. */
+const PRODUCT_SORTS = [
+    'rekomendasi' => ['Rekomendasi', 'p.sort_order, p.id DESC'],
+    'nama' => ['Nama A–Z', 'p.name'],
+    'terbaru' => ['Terbaru', 'p.id DESC'],
+];
+
 function get_products(array $f = [], ?int $limit = null, int $offset = 0): array
 {
     $params = [];
-    $sql = 'SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p LEFT JOIN product_categories c ON c.id = p.category_id' . product_filter_sql($f, $params) . ' ORDER BY p.sort_order, p.id DESC';
+    $order = (PRODUCT_SORTS[$f['sort'] ?? ''] ?? PRODUCT_SORTS['rekomendasi'])[1];
+    $sql = 'SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p LEFT JOIN product_categories c ON c.id = p.category_id' . product_filter_sql($f, $params) . ' ORDER BY ' . $order;
     if ($limit) {
         $sql .= ' LIMIT ' . (int)$limit . ' OFFSET ' . (int)$offset;
     }
@@ -83,6 +95,33 @@ function count_products(array $f = []): int
 function get_product(string $slug): ?array
 {
     return db_one('SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p LEFT JOIN product_categories c ON c.id = p.category_id WHERE p.slug = ? AND p.is_active = 1', [$slug]);
+}
+
+/** Merek produk, dibaca dari baris pertama spesifikasi ("Merek | SolaX Power"). '' bila tidak ada. */
+function product_brand(array $p): string
+{
+    return preg_match('/^Merek \| ([^\r\n]+)/', (string)($p['specifications'] ?? ''), $m) ? trim($m[1]) : '';
+}
+
+/** Merek yang punya produk aktif: slug => [name, total, categories, image], terbanyak lebih dulu. */
+function get_brands(): array
+{
+    $out = [];
+    foreach (get_products() as $p) {
+        $name = product_brand($p);
+        if ($name === '') {
+            continue;
+        }
+        $key = trim(strtolower(preg_replace('/[^A-Za-z0-9]+/', '-', $name)), '-');
+        $out[$key] ??= ['name' => $name, 'total' => 0, 'categories' => [], 'image' => null];
+        $out[$key]['total']++;
+        $out[$key]['categories'][$p['category_slug']] = $p['category_name'];
+        if ($p['is_featured'] || !$out[$key]['image']) {
+            $out[$key]['image'] = $p['image'];
+        }
+    }
+    uasort($out, fn($a, $b) => $b['total'] <=> $a['total']);
+    return $out;
 }
 
 function get_product_images(int $productId): array

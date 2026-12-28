@@ -4,12 +4,12 @@ $cats = array_filter(get_portfolio_categories(), fn($c) => $c['total'] > 0);
 $items = get_portfolios(null, null, true);
 page_meta([
     'title' => 'Project',
-    'description' => 'Project Elvara: instalasi tenaga surya komersial, utilitas, residensial, off-grid & hybrid, serta penyimpanan energi.',
+    'description' => 'Contoh pemakaian komponen PLTS dari Elvara di proyek pelanggan: komersial, utilitas, residensial, off-grid, hybrid, dan penyimpanan energi.',
     'nav' => 'portfolio',
     'image' => setting('banner_portfolio'),
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Project Kami', 'Project', 'Gambaran proyek energi terbarukan yang kami rancang dan kerjakan.', setting('banner_portfolio'), [['Beranda', url()], ['Project', null]]);
+render_page_banner('Project Pelanggan', '', 'Proyek PLTS milik pelanggan yang memakai komponen dari Elvara.', setting('banner_portfolio'), [['Beranda', url()], ['Project', null]]);
 ?>
 <section class="section">
   <div class="container container--wide">

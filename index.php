@@ -39,7 +39,7 @@ switch ($first) {
     case 'tentang-kami':
         render_page('about');
     case 'layanan':
-        $slug === null ? render_page('services') : render_page('service-detail', ['slug' => $slug]);
+        redirect('produk'); // Elvara menjual komponen, bukan jasa pemasangan; halaman layanan lama dialihkan ke katalog
     case 'produk':
         $slug === null ? render_page('products') : render_page('product-detail', ['slug' => $slug]);
     case 'portfolio':

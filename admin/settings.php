@@ -33,7 +33,7 @@ $tabs = [
         'hero_subheadline' => ['Hero — deskripsi', 'textarea', 'max' => 300],
         'hero_cta_primary' => ['Hero — tombol utama', 'text', 'max' => 60],
         'hero_cta_secondary' => ['Hero — tombol kedua', 'text', 'max' => 60],
-        'hero_image' => ['Hero — gambar latar', 'image', 'folder' => 'hero', 'default' => $B . 'hero-solar-farm.svg', 'max_w' => 2200],
+        'hero_image' => ['Hero — foto', 'image', 'folder' => 'hero', 'default' => $B . 'hero-solar-farm.svg', 'max_w' => 2200, 'hint' => 'Menggantikan foto produk di sisi kanan hero. Selama belum diunggah, hero menampilkan produk unggulan.'],
         'cta_headline' => ['CTA akhir — judul', 'text', 'max' => 200],
         'cta_text' => ['CTA akhir — deskripsi', 'textarea', 'max' => 300],
         'cta_image' => ['CTA akhir — gambar latar', 'image', 'folder' => 'hero', 'default' => $B . 'cta-bg.svg', 'max_w' => 2200],

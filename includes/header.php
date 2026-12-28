@@ -20,8 +20,8 @@ $css = ASSET_MIN && is_file(ELVARA_ROOT . '/assets/dist/style.min.css') ? 'asset
 $navCats = get_product_categories();
 $menu = [
     ['key' => 'home', 'label' => 'Home', 'href' => ''],
-    ['key' => 'about', 'label' => 'Tentang Kami', 'href' => 'tentang-kami'],
     ['key' => 'products', 'label' => 'Produk', 'href' => 'produk', 'dd' => 'products'],
+    ['key' => 'about', 'label' => 'Tentang Kami', 'href' => 'tentang-kami'],
     ['key' => 'contact', 'label' => 'Hubungi Kami', 'href' => 'hubungi-kami'],
     ['key' => 'portfolio', 'label' => 'Project', 'href' => 'portfolio'],
     ['key' => 'blog', 'label' => 'Artikel', 'href' => 'blog'],
@@ -91,7 +91,8 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
       </ul>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm nav__cta" href="<?= e(url('hubungi-kami')) ?>">Konsultasi sekarang <?= icon('arrow-right', '', 16) ?></a>
+      <?php render_product_search('nav-q', 'Cari produk…', 'search nav__search'); ?>
+      <a class="btn btn--primary btn--sm nav__cta" href="<?= e(url('hubungi-kami')) ?>">Minta penawaran <?= icon('arrow-right', '', 16) ?></a>
       <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -99,6 +100,7 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
 
 <div class="mnav" id="mnav" aria-hidden="true">
   <a class="mnav__logo" href="<?= e(url()) ?>"><img src="<?= e(media($logoLight, 'assets/images/brand/elvara-logo-light.png')) ?>" alt="<?= e($siteName) ?>" width="150" height="46"></a>
+  <?php render_product_search('mnav-q', 'Cari produk…', 'search mnav__search'); ?>
   <ul class="mnav__list">
     <?php foreach ($menu as $i => $m): $active = $navKey === $m['key'];
         $subs = ($m['dd'] ?? '') === 'products' ? array_map(fn($c) => [$c['name'], 'produk?kategori=' . $c['slug']], $navCats) : []; ?>
@@ -112,7 +114,7 @@ setTimeout(function(){if(!window.__elvara){d.classList.remove('has-anim')}},4000
     <?php endforeach; ?>
   </ul>
   <div class="mnav__foot">
-    <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Konsultasi sekarang <?= icon('arrow-right', '', 18) ?></a>
+    <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>">Minta penawaran <?= icon('arrow-right', '', 18) ?></a>
     <?php render_socials(); ?>
   </div>
 </div>

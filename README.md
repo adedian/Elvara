@@ -7,10 +7,11 @@ Website company profile **ELVARA** berbasis **PHP Native (tanpa framework) + MyS
 ## Fitur
 
 **Website publik**
-- Beranda editorial: hero foto penuh, intro perusahaan, statistik (counter), layanan (daftar dengan pratinjau foto yang mengikuti scroll), produk (carousel + filter), mengapa Elvara, portfolio (grid editorial + filter), blog terbaru, CTA.
-- Tentang Kami, Layanan (daftar + detail), Produk (pencarian, filter kategori, galeri, spesifikasi, “Tanyakan Produk” via WhatsApp/form), Portfolio (filter, detail, galeri), Blog (kategori, pencarian, artikel terkait, share), Hubungi Kami (form tersimpan ke DB), Privacy Policy, Terms & Conditions, halaman 404.
+- Beranda etalase: hero dengan pencarian, belanja per kategori, produk unggulan, belanja per merek, cara pesan, profil singkat, artikel. Proyek dan statistik baru tampil setelah berisi data asli.
+- Tentang Kami, Produk (pencarian, filter kategori dan merek, urutan, galeri, spesifikasi, “Tanyakan Produk” via WhatsApp/form), Portfolio (filter, detail, galeri), Blog (kategori, pencarian, artikel terkait, share), Hubungi Kami (form tersimpan ke DB), Privacy Policy, Terms & Conditions, halaman 404.
 - Gerak: smooth scroll (Lenis, khusus mouse/trackpad), reveal saat scroll (IntersectionObserver + CSS), parallax ringan (CSS scroll-driven, bila didukung browser), transisi antar halaman (View Transitions), navbar menyingkir saat scroll turun. Menghormati `prefers-reduced-motion`; konten tetap tampil bila JS gagal dimuat.
 - SEO: URL bersih, meta title/description per halaman, Open Graph/Twitter Card, canonical, JSON-LD, `sitemap.xml` dan `robots.txt` dinamis, HTML semantik, lazy loading.
+- Marketing: GA4, Meta Pixel, verifikasi Search Console dan domain Meta (Admin › Pengaturan Website › Marketing). Event: `generate_lead` / `Lead` saat formulir terkirim, `contact_click` / `Contact` saat WhatsApp, email, atau telepon diklik. Hanya aktif bila `APP_ENV=production`; data pribadi pengunjung tidak dikirim.
 
 **Admin CMS** (`/admin`)
 - Login aman (throttling, sesi diperkuat, timeout, ganti sandi wajib di login pertama).

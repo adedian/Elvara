@@ -9,6 +9,8 @@ if (!$images) {
     $images = [['image' => $p['image'], 'caption' => $p['name']]];
 }
 $specs = parse_lines($p['specifications'], 2);
+$brand = product_brand($p);
+$brandKey = $brand !== '' ? trim(strtolower(preg_replace('/[^A-Za-z0-9]+/', '-', $brand)), '-') : '';
 $related = get_products(['category' => $p['category_slug'], 'exclude' => $p['id']], 4);
 if (count($related) < 3) {
     $related = get_products(['exclude' => $p['id']], 4);
@@ -17,19 +19,25 @@ page_meta([
     'title' => $p['seo_title'] ?: $p['name'],
     'description' => $p['seo_description'] ?: ($p['short_description'] ?: excerpt($p['description'], 155)),
     'nav' => 'products',
+    'nav_solid' => true,
     'image' => $p['image'],
     'og_type' => 'product',
     'schema' => [[
         '@context' => 'https://schema.org', '@type' => 'Product', 'name' => $p['name'], 'description' => $p['short_description'],
-        'image' => media_abs($p['image']), 'category' => $p['category_name'], 'url' => abs_url('produk/' . $p['slug']),
+        'image' => media_abs($p['image']), 'brand' => $brand !== '' ? ['@type' => 'Brand', 'name' => $brand] : null, 'category' => $p['category_name'], 'url' => abs_url('produk/' . $p['slug']),
     ]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner($p['name'], $p['category_name'] ?: 'Produk', '', setting('banner_products'), [['Beranda', url()], ['Produk', url('produk')], [$p['name'], null]]);
 $wa = wa_number() !== '';
 ?>
-<section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)">
+<section class="section section--product">
   <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb breadcrumb--dark">
+      <li><a href="<?= e(url()) ?>">Beranda</a></li>
+      <li><a href="<?= e(url('produk')) ?>">Produk</a></li>
+      <?php if ($p['category_slug']): ?><li><a href="<?= e(url('produk?kategori=' . $p['category_slug'])) ?>"><?= e($p['category_name']) ?></a></li><?php endif; ?>
+      <li aria-current="page"><?= e($p['name']) ?></li>
+    </ol></nav>
     <div class="pd">
       <div class="gallery" data-gallery>
         <div class="gallery__main">
@@ -46,20 +54,22 @@ $wa = wa_number() !== '';
       </div>
 
       <div class="pd__info">
-        <span class="eyebrow" data-reveal><?= e($p['category_name'] ?: 'Produk') ?></span>
-        <h2 class="pd__title" data-reveal><?= e($p["name"]) ?></h2>
-        <p class="lead" data-reveal><?= e($p['short_description']) ?></p>
+        <?php if ($brand !== ''): ?><a class="pd__brand" href="<?= e(url('produk?merek=' . $brandKey)) ?>"><?= e($brand) ?></a><?php endif; ?>
+        <h1 class="pd__title"><?= e($p['name']) ?></h1>
+        <p class="lead"><?= e($p['short_description']) ?></p>
         <?php if ($specs): ?>
-          <ul class="chips" data-reveal>
-            <?php foreach (array_slice($specs, 0, 4) as $sp): ?><li><?= e($sp[0]) ?>: <?= e($sp[1]) ?></li><?php endforeach; ?>
-          </ul>
+          <dl class="pd__specs">
+            <?php foreach (array_slice(array_filter($specs, fn($sp) => $sp[0] !== 'Merek'), 0, 5) as $sp): ?><div><dt><?= e($sp[0]) ?></dt><dd><?= e($sp[1]) ?></dd></div><?php endforeach; ?>
+          </dl>
         <?php endif; ?>
-        <div class="pd__actions" data-reveal>
-          <?= product_datasheet_link($p, 'btn btn--navy') ?>
-          <a class="btn <?= $wa ? 'btn--wa' : 'btn--primary' ?>" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message', '', 18) ?> Tanyakan produk</a>
-          <a class="btn btn--outline" href="<?= e(url('hubungi-kami?produk=' . urlencode($p['slug']))) ?>">Minta penawaran <?= icon('arrow-right', '', 18) ?></a>
+        <div class="buybox">
+          <p><strong>Harga lewat penawaran</strong>Sebutkan tipe dan jumlahnya, kami balas dengan harga dan ketersediaan terbaru.</p>
+          <a class="btn <?= $wa ? 'btn--wa' : 'btn--primary' ?> btn--block" href="<?= e(product_inquiry_url($p)) ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($wa ? 'whatsapp' : 'message', '', 18) ?> Tanya harga<?= $wa ? ' via WhatsApp' : '' ?></a>
+          <div class="buybox__row">
+            <?php if ($wa): ?><a class="btn btn--outline" href="<?= e(url('hubungi-kami?produk=' . urlencode($p['slug']))) ?>">Isi formulir</a><?php endif; ?>
+            <?= product_datasheet_link($p, 'btn btn--outline') ?>
+          </div>
         </div>
-        <div class="pd__note" data-reveal><?= icon('alert') ?><span>Harga dan ketersediaan tidak kami cantumkan di sini. Silakan hubungi tim kami untuk penawaran terbaru.</span></div>
       </div>
     </div>
 
@@ -81,8 +91,8 @@ $wa = wa_number() !== '';
 <?php if ($related): ?>
 <section class="section section--soft">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>Produk terkait</span><h2 class="h-2" data-split>Anda mungkin juga membutuhkan</h2></div>
-    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))" data-stagger>
+    <div class="section-head"><h2 class="h-2" data-split>Produk sejenis</h2></div>
+    <div class="shop-grid shop-grid--4" data-stagger>
       <?php foreach (array_slice($related, 0, 4) as $r) render_product_card($r); ?>
     </div>
   </div>

@@ -103,14 +103,14 @@ $address = setting('address'); $email = setting('email'); $phone = setting('phon
 $wa = wa_link();
 page_meta([
     'title' => 'Hubungi Kami',
-    'description' => 'Hubungi tim Elvara untuk konsultasi solusi energi terbarukan dan tenaga surya, atau tanyakan informasi produk dan layanan kami.',
+    'description' => 'Minta penawaran komponen PLTS ke Elvara: tanyakan harga dan ketersediaan solar panel, inverter, baterai, dan EV charger.',
     'nav' => 'contact',
     'image' => setting('banner_contact'),
     'track_lead' => $lead,
     'schema' => [['@context' => 'https://schema.org', '@type' => 'ContactPage', 'name' => 'Hubungi Elvara', 'url' => abs_url('hubungi-kami')]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Hubungi Kami', 'Kontak', 'Ceritakan kebutuhan energi Anda, tim kami akan segera membalas.', setting('banner_contact'), [['Beranda', url()], ['Hubungi Kami', null]]);
+render_page_banner('Hubungi Kami', '', 'Tanyakan harga, ketersediaan, atau spesifikasi produk. Tim kami akan segera membalas.', setting('banner_contact'), [['Beranda', url()], ['Hubungi Kami', null]]);
 $pending = '<span class="pending">Akan segera diperbarui</span>';
 ?>
 <section class="section">
@@ -133,8 +133,8 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
 
       <div class="form-card" id="form" data-reveal>
         <span class="eyebrow">Kirim pesan</span>
-        <h2 class="h-2">Konsultasi gratis dengan tim kami</h2>
-        <p class="muted" style="margin-top:.7rem">Isi formulir di bawah ini. Kolom bertanda <span style="color:#d44">*</span> wajib diisi.</p>
+        <h2 class="h-2">Minta harga dan ketersediaan</h2>
+        <p class="muted" style="margin-top:.7rem">Tulis tipe produk dan jumlah yang Anda butuhkan. Kolom bertanda <span style="color:#d44">*</span> wajib diisi.</p>
         <?php if (!empty($errors['_form'])): ?><div class="alert alert--error" style="margin-top:1.2rem" role="alert"><?= icon('alert', '', 20) ?><span><?= e($errors['_form']) ?></span></div><?php endif; ?>
         <form method="post" action="<?= e(url('hubungi-kami')) ?>#form" novalidate data-contact-form>
           <?= csrf_field() ?>
@@ -146,8 +146,8 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
             <div class="field<?= isset($errors['email']) ? ' has-error' : '' ?>"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required maxlength="190" autocomplete="email" value="<?= e($val('email')) ?>"><span class="err"><?= e($errors['email'] ?? '') ?></span></div>
             <div class="field<?= isset($errors['phone']) ? ' has-error' : '' ?>"><label for="f-phone">Nomor telepon</label><input id="f-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" value="<?= e($val('phone')) ?>"><span class="err"><?= e($errors['phone'] ?? '') ?></span></div>
             <div class="field<?= isset($errors['company']) ? ' has-error' : '' ?>"><label for="f-company">Perusahaan</label><input id="f-company" name="company" type="text" maxlength="160" autocomplete="organization" value="<?= e($val('company')) ?>"><span class="err"><?= e($errors['company'] ?? '') ?></span></div>
-            <div class="field span-2<?= isset($errors['subject']) ? ' has-error' : '' ?>"><label for="f-subject">Subjek <span class="req">*</span></label><input id="f-subject" name="subject" type="text" required maxlength="200" value="<?= e($val('subject')) ?>"><span class="err"><?= e($errors['subject'] ?? '') ?></span></div>
-            <div class="field span-2<?= isset($errors['message']) ? ' has-error' : '' ?>"><label for="f-message">Pesan <span class="req">*</span></label><textarea id="f-message" name="message" required maxlength="5000"><?= e($val('message')) ?></textarea><span class="err"><?= e($errors['message'] ?? '') ?></span></div>
+            <div class="field span-2<?= isset($errors['subject']) ? ' has-error' : '' ?>"><label for="f-subject">Subjek <span class="req">*</span></label><input id="f-subject" name="subject" type="text" required maxlength="200" placeholder="Contoh: penawaran inverter 50 kW" value="<?= e($val('subject')) ?>"><span class="err"><?= e($errors['subject'] ?? '') ?></span></div>
+            <div class="field span-2<?= isset($errors['message']) ? ' has-error' : '' ?>"><label for="f-message">Pesan <span class="req">*</span></label><textarea id="f-message" name="message" required maxlength="5000" placeholder="Tipe produk, jumlah, dan lokasi pengiriman"><?= e($val('message')) ?></textarea><span class="err"><?= e($errors['message'] ?? '') ?></span></div>
             <div class="span-2"><button class="btn btn--primary" type="submit">Kirim pesan <?= icon('arrow-right', '', 18) ?></button> <span class="form-note" style="margin-left:.8rem">Data Anda hanya kami gunakan untuk membalas pesan ini.</span></div>
           </div>
         </form>

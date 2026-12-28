@@ -16,7 +16,7 @@ page_meta([
     ]],
 ]);
 require ELVARA_ROOT . '/includes/header.php';
-render_page_banner('Tentang Elvara', 'Tentang Kami', 'Kenali siapa kami, apa yang kami kerjakan, dan bagaimana kami bekerja.', setting('banner_about'), [['Beranda', url()], ['Tentang Kami', null]]);
+render_page_banner('Tentang Elvara', '', 'Kenali siapa kami, apa yang kami jual, dan bagaimana kami melayani pesanan Anda.', setting('banner_about'), [['Beranda', url()], ['Tentang Kami', null]]);
 $valueItems = parse_lines($values['items'], 3);
 $missionItems = parse_lines($mission['items'], 2);
 $commitItems = parse_lines($commit['items'], 2);
@@ -27,8 +27,8 @@ $commitItems = parse_lines($commit['items'], 2);
   <div class="container">
     <div class="overview">
       <div class="overview__img img-reveal">
-        <?= img_tag($ov['image'], 'Tim engineering Elvara', ['w' => 900, 'h' => 970]) ?>
-        <div class="overview__tag" data-reveal="zoom">Energi bersih, dirancang untuk bertahan lama.</div>
+        <?= img_tag($ov['image'], 'Rak gudang berisi komponen PLTS', ['w' => 900, 'h' => 970]) ?>
+        <div class="overview__tag" data-reveal="zoom">Solar panel, inverter, baterai, dan EV charger.</div>
       </div>
       <div>
         <span class="eyebrow" data-reveal><?= e($ov['subtitle'] ?: 'Profil Perusahaan') ?></span>
@@ -86,7 +86,7 @@ $commitItems = parse_lines($commit['items'], 2);
 
 <!-- Commitment -->
 <section class="commitment" aria-labelledby="cm-title">
-  <div class="commitment__bg" data-parallax="0.15"><?= img_tag($commit['image'], '', ['fallback' => 'assets/images/placeholders/banner-farm-dusk.svg']) ?></div>
+  <div class="commitment__bg" data-parallax="0.15"><?= img_tag($commit['image'], '', ['fallback' => 'assets/images/placeholders/warehouse-wide.svg']) ?></div>
   <div class="container">
     <div class="commitment__grid on-dark">
       <div>

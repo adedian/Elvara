@@ -274,7 +274,7 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 ('email','sales@elvarasolution.com','contact'),
 ('phone','','contact'),
 ('whatsapp','+62 8222 0333 263','contact'),
-('whatsapp_message','Halo Elvara, saya ingin berkonsultasi mengenai solusi energi terbarukan.','contact'),
+('whatsapp_message','Halo Elvara, saya ingin menanyakan harga dan ketersediaan produk.','contact'),
 ('hours','08.00 - 17.00','contact'),
 ('maps_embed','https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1979!2d112.64561!3d-7.2789576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fd760fb90039%3A0x8e6462e67e034fa5!2sPT%20Hexa%20Multi%20Energi!5e0!3m2!1sid!2sid','contact'),
 ('facebook','','social'),
@@ -283,7 +283,7 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 ('youtube','','social'),
 ('twitter','','social'),
 ('tiktok','','social'),
-('footer_description','Elvara membantu rumah, bisnis, dan industri beralih ke energi surya dengan solusi yang andal, bersih, dan sesuai kebutuhan.','footer'),
+('footer_description','Elvara menjual komponen PLTS untuk kontraktor EPC, instalatir, dan perusahaan: solar panel, inverter, baterai, dan EV charger.','footer'),
 ('copyright_text','','footer'),
 ('privacy_policy','<p><em>Catatan: ini adalah templat awal. Mohon tinjau dan sesuaikan bersama penasihat hukum sebelum dipublikasikan secara resmi.</em></p>
 <h2>1. Informasi yang Kami Kumpulkan</h2>
@@ -307,51 +307,52 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 <p>Kami berupaya menjaga keakuratan informasi, namun tidak bertanggung jawab atas kerugian yang timbul dari penggunaan informasi pada situs ini tanpa verifikasi lebih lanjut.</p>
 <h2>5. Hukum yang Berlaku</h2>
 <p>Syarat dan ketentuan ini tunduk pada hukum yang berlaku di wilayah operasional perusahaan.</p>','footer'),
-('hero_eyebrow','Renewable Energy Solution','home'),
-('hero_headline','Powering a Sustainable Future','home'),
-('hero_subheadline','Solusi tenaga surya yang dirancang sesuai kebutuhan Anda, agar rumah, bisnis, dan industri lebih hemat energi dan ramah lingkungan.','home'),
-('hero_cta_primary','Konsultasi sekarang','home'),
-('hero_cta_secondary','Jelajahi solusi kami','home'),
+('hero_eyebrow','Distributor komponen PLTS','home'),
+('hero_headline','Komponen PLTS untuk proyek Anda','home'),
+('hero_subheadline','Solar panel, inverter, baterai, dan EV charger dari Jinko Solar dan SolaX Power. Cek spesifikasinya, unduh datasheet, lalu minta harga.','home'),
+('hero_cta_primary','Minta penawaran','home'),
+('hero_cta_secondary','Lihat katalog','home'),
 ('hero_image','assets/images/placeholders/hero-solar-farm.svg','home'),
-('cta_headline','Mari wujudkan masa depan yang lebih berkelanjutan.','home'),
-('cta_text','Ceritakan kebutuhan energi Anda. Tim Elvara siap membantu merancang solusi tenaga surya yang pas untuk rumah, bisnis, maupun industri.','home'),
-('cta_image','assets/images/placeholders/cta-bg.svg','home'),
+('cta_headline','Punya daftar material? Kirim ke kami.','home'),
+('cta_text','Sebutkan tipe dan jumlah yang Anda butuhkan. Tim Elvara akan membalas dengan harga dan ketersediaan barang.','home'),
+('cta_image','assets/images/placeholders/warehouse-wide.svg','home'),
 ('stats_is_placeholder','1','home'),
 ('show_dummy_labels','1','home'),
-('banner_about','assets/images/placeholders/banner-farm-dusk.svg','banner'),
+('banner_about','assets/images/placeholders/warehouse-wide.svg','banner'),
 ('banner_services','assets/images/placeholders/banner-farm-day.svg','banner'),
-('banner_products','assets/images/placeholders/banner-building.svg','banner'),
+('banner_products','assets/images/placeholders/warehouse-wide.svg','banner'),
 ('banner_portfolio','assets/images/placeholders/banner-farm-dusk.svg','banner'),
 ('banner_blog','assets/images/placeholders/banner-farm-day.svg','banner'),
-('banner_contact','assets/images/placeholders/banner-building.svg','banner'),
-('default_meta_title','Elvara — Renewable Energy Solution','seo'),
-('default_meta_description','Elvara menyediakan solusi energi terbarukan dan tenaga surya: konsultasi, engineering, pengadaan, instalasi, hingga pemeliharaan sistem PLTS untuk rumah, bisnis, dan industri.','seo'),
+('banner_contact','assets/images/placeholders/warehouse-wide.svg','banner'),
+('default_meta_title','Elvara — Distributor Komponen PLTS','seo'),
+('default_meta_description','Elvara menjual komponen PLTS untuk kontraktor EPC, instalatir, dan perusahaan: solar panel Jinko, inverter, baterai, dan EV charger SolaX, lengkap dengan datasheet.','seo'),
 ('og_image','assets/images/brand/og-default.jpg','seo');
 
 INSERT INTO `company_profile` (`section_key`,`title`,`subtitle`,`content`,`image`,`image_secondary`,`items`) VALUES
-('home_intro','Energi bersih yang dirancang untuk bertahan lama','Tentang Elvara','<p>Elvara berfokus pada solusi tenaga surya. Kami mendampingi Anda sejak memetakan kebutuhan, merancang sistem, hingga memasang dan merawatnya, supaya sistem bekerja andal dan manfaatnya terasa dalam jangka panjang.</p><p>Perhitungan kami terukur dan penjelasannya terbuka, sehingga rumah tangga, bisnis, dan industri bisa beralih ke energi yang lebih bersih dan hemat dengan yakin.</p>','assets/images/placeholders/about-rooftop.svg','assets/images/placeholders/about-farm.svg','Perencanaan terukur | Sistem dirancang berdasarkan kebutuhan energi dan kondisi lokasi Anda. | target
-Kualitas terjaga | Komponen dipilih dengan cermat dan dipasang sesuai standar teknis yang disepakati. | shield
-Dukungan berkelanjutan | Pemantauan dan perawatan menjaga performa sistem dari tahun ke tahun. | wrench'),
-('about_overview','Mitra Anda untuk beralih ke tenaga surya','Profil Perusahaan','<p>Kami ingin peralihan ke energi terbarukan terasa mudah dan masuk akal. Karena itu, kami memadukan pemahaman teknis, perencanaan yang matang, dan pekerjaan lapangan yang rapi.</p><p>Layanan kami mencakup sistem on-grid, off-grid, dan hybrid, penyimpanan energi, hingga konsultasi dan dukungan teknis. Setiap proyek berbeda, jadi kami selalu mulai dari kebutuhan Anda, bukan dari produk yang kami punya.</p>','assets/images/placeholders/about-engineering.svg','assets/images/placeholders/about-farm.svg',''),
-('vision','Visi','','Menjadi mitra tepercaya dalam transisi menuju energi bersih, lewat solusi yang inovatif, andal, dan berdampak nyata.',NULL,NULL,''),
-('mission','Misi','','',NULL,NULL,'Solusi tepat guna | Merancang sistem yang sesuai dengan kebutuhan dan kondisi setiap pelanggan.
-Rekayasa berkualitas | Menerapkan standar teknis yang baik, dari perencanaan hingga pelaksanaan.
-Dampak berkelanjutan | Mendorong pemakaian energi bersih yang baik bagi lingkungan sekaligus hemat biaya.
-Hubungan jangka panjang | Membangun kepercayaan lewat komunikasi terbuka dan dukungan setelah pemasangan.'),
-('core_values','Nilai yang kami pegang','Nilai Kami','Prinsip yang kami bawa setiap kali bekerja bersama pelanggan dan mitra.',NULL,NULL,'Integritas | Rekomendasi yang jujur, proses yang terbuka, dan komitmen yang ditepati. | shield
-Inovasi | Terus mencari teknologi dan cara kerja yang membuat sistem lebih efisien. | zap
-Kualitas | Teliti dalam desain, pemilihan material, hingga pemasangan. | award
-Keberlanjutan | Memilih solusi yang baik untuk Anda hari ini dan untuk lingkungan di masa depan. | leaf
-Kolaborasi | Bekerja berdampingan dengan pelanggan dan mitra demi hasil terbaik. | users'),
-('commitment','Yang kami jaga di setiap proyek','Komitmen Kami','<p>Kami ingin setiap sistem yang kami pasang aman, efisien, dan bisa diandalkan. Anda pun kami dampingi di setiap tahapnya.</p>','assets/images/placeholders/banner-farm-dusk.svg',NULL,'Keselamatan kerja | Keselamatan diutamakan di setiap pekerjaan lapangan.
-Transparansi | Lingkup, proses, dan hasil pekerjaan dijelaskan dengan gamblang.
-Komunikasi tepat waktu | Anda selalu tahu perkembangan proyek.
-Peduli lingkungan | Solusi dan cara kerja dipilih dengan memperhatikan dampaknya.'),
-('why_elvara','Mengapa memilih Elvara','Keunggulan Kami','Lima hal yang membuat Anda bisa memercayakan kebutuhan energi kepada kami.','assets/images/placeholders/about-engineering.svg',NULL,'Solusi inovatif | Desain modern yang memanfaatkan teknologi surya dan penyimpanan energi terkini. | zap
-Rekayasa profesional | Dikerjakan oleh tim yang paham aspek teknis dan keselamatan kelistrikan. | compass
-Mutu dan keandalan | Komponen, pemasangan, dan pengujian kami jaga agar sistem tetap andal. | shield
-Ramah lingkungan | Setiap sistem dirancang untuk menekan emisi karbon dan biaya energi. | leaf
-Layanan terpadu | Konsultasi, EPC, hingga perawatan ditangani satu mitra. | layers'),
+('home_intro','Pemasok komponen, bukan kontraktor','Tentang Elvara','<p>Elvara fokus menjual perangkat PLTS. Pembeli kami adalah kontraktor EPC, instalatir, dan perusahaan yang mencari barang untuk proyeknya.</p><p>Desain dan pemasangan tetap di tangan tim Anda. Kami mengurus sisi barangnya: tipe yang tepat, harga, dan dokumen produk.</p>','assets/images/placeholders/about-rooftop.svg','assets/images/placeholders/about-farm.svg','Pilihan tipe | Panel, inverter, dan baterai dari skala rumah sampai industri. | layers
+Dokumen lengkap | Datasheet setiap produk bisa diunduh langsung dari katalog. | file-text
+Tanya langsung | Harga dan ketersediaan dijawab oleh tim kami lewat WhatsApp atau email. | message'),
+('about_overview','Pemasok komponen PLTS untuk proyek Anda','Profil Perusahaan','<p>Elvara menjual komponen pembangkit listrik tenaga surya (PLTS): solar panel, inverter, baterai penyimpanan energi, dan EV charger. Pelanggan kami adalah kontraktor EPC, instalatir, dan perusahaan yang membutuhkan perangkat untuk proyeknya.</p><p>Kami fokus pada pengadaan barang. Desain sistem dan pemasangan di lapangan dikerjakan oleh EPC atau instalatir pilihan Anda, sedangkan kami membantu mencocokkan tipe, jumlah, dan dokumen produknya.</p>','assets/images/placeholders/warehouse-tall.svg','assets/images/placeholders/about-farm.svg',''),
+('vision','Visi','','Menjadi pemasok komponen PLTS yang diandalkan kontraktor EPC dan instalatir di Indonesia.',NULL,NULL,''),
+('mission','Misi','','',NULL,NULL,'Produk yang tepat | Membantu pelanggan menemukan tipe yang cocok dengan kebutuhan proyeknya.
+Informasi yang jelas | Menyediakan spesifikasi dan datasheet yang mudah dicari dan diunduh.
+Pembelian yang mudah | Membuat proses dari tanya harga sampai pesan barang sesingkat mungkin.
+Hubungan jangka panjang | Membangun kepercayaan lewat komunikasi terbuka, sebelum dan sesudah pembelian.'),
+('core_values','Nilai yang kami pegang','Nilai Kami','Prinsip yang kami bawa saat melayani pelanggan dan mitra.',NULL,NULL,'Integritas | Informasi produk yang jujur, harga yang jelas, dan janji yang ditepati. | shield
+Pengetahuan produk | Mengikuti perkembangan panel, inverter, dan baterai agar saran kami tetap relevan. | zap
+Kualitas | Teliti memilih merek dan memeriksa tipe barang sebelum ditawarkan. | award
+Keberlanjutan | Mendukung pemakaian energi bersih lewat perangkat yang kami jual. | leaf
+Kolaborasi | Bekerja berdampingan dengan EPC, instalatir, dan produsen. | users'),
+('commitment','Yang kami jaga di setiap pesanan','Komitmen Kami','<p>Jadwal proyek Anda bergantung pada barang yang tepat. Karena itu kami ingin setiap pesanan jelas sejak penawaran pertama.</p>','assets/images/placeholders/warehouse-wide.svg',NULL,'Barang sesuai pesanan | Tipe dan jumlah dicocokkan dengan pesanan Anda.
+Penawaran tertulis | Harga, jumlah, dan syarat pembelian tercantum dengan jelas.
+Kabar yang rutin | Anda tahu perkembangan pesanan tanpa harus bertanya berulang kali.
+Dokumen produk | Datasheet tersedia untuk kebutuhan teknis dan tender.'),
+('why_elvara','Mengapa beli di Elvara','Keunggulan Kami','Hal yang memudahkan Anda saat mencari komponen untuk proyek PLTS.','assets/images/placeholders/warehouse-tall.svg',NULL,'Merek dan tipe jelas | Produk Jinko Solar dan SolaX Power dicantumkan dengan nama tipe aslinya. | award
+Datasheet siap unduh | Setiap produk di katalog punya datasheet dari produsennya. | file-text
+Satu penawaran | Panel, inverter, baterai, dan EV charger bisa diminta sekaligus. | layers
+Dibantu memilih | Kirim kebutuhan Anda, kami bantu carikan tipe yang cocok. | message
+Skala rumah sampai industri | Dari inverter satu fasa untuk rumah sampai perangkat untuk proyek industri. | trending-up
+Mudah dihubungi | Tanya harga lewat WhatsApp, email, atau formulir di situs ini. | phone'),
 ('stats','Elvara dalam angka','Sorotan','',NULL,NULL,'Total proyek | 150 | +
 Kapasitas terpasang | 25 | MWp
 Kepuasan klien | 98 | %
@@ -1158,7 +1159,7 @@ INSERT INTO `blog_categories` (`name`,`slug`) VALUES
 
 INSERT INTO `blog_posts` (`category_id`,`title`,`slug`,`excerpt`,`content`,`thumbnail`,`author`,`status`,`published_at`,`seo_title`,`seo_description`,`views`,`is_dummy`) VALUES
 (1,'Mengenal Perbedaan Sistem Solar On-Grid, Off-Grid, dan Hybrid','mengenal-perbedaan-sistem-solar-on-grid-off-grid-dan-hybrid','Tiga konfigurasi utama sistem tenaga surya memiliki karakter dan kegunaan berbeda. Kenali perbedaannya sebelum menentukan pilihan.','<p>Memilih sistem tenaga surya dimulai dengan memahami tiga konfigurasi utama: on-grid, off-grid, dan hybrid. Masing-masing memiliki cara kerja, kelebihan, serta kebutuhan komponen yang berbeda.</p><h2>On-Grid</h2><p>Sistem on-grid terhubung langsung ke jaringan listrik. Listrik dari panel surya dipakai oleh beban, dan kekurangannya diambil dari jaringan. Konfigurasi ini tidak memerlukan baterai sehingga lebih sederhana.</p><h2>Off-Grid</h2><p>Sistem off-grid berdiri sendiri dan mengandalkan baterai untuk menyimpan energi. Cocok untuk lokasi yang belum terjangkau jaringan listrik atau memiliki pasokan yang tidak stabil.</p><h2>Hybrid</h2><p>Hybrid menggabungkan keduanya: terhubung ke jaringan sekaligus memiliki baterai sebagai cadangan. Pilihan ini memberi fleksibilitas dan keandalan lebih tinggi.</p><h2>Mana yang tepat?</h2><p>Jawabannya bergantung pada kebutuhan, kondisi lokasi, dan anggaran. Konsultasikan dengan tim teknis untuk mendapatkan rekomendasi yang sesuai.</p><p><em>Artikel ini adalah contoh konten. Ganti atau hapus melalui admin.</em></p>','assets/images/placeholders/blog-1.svg','Tim Elvara','published','2026-12-10 09:00:00',NULL,NULL,0,1),
-(1,'Apa Itu EPC dalam Proyek PLTS dan Mengapa Penting?','apa-itu-epc-dalam-proyek-plts-dan-mengapa-penting','EPC menyatukan rekayasa, pengadaan, dan konstruksi di bawah satu tanggung jawab. Simak manfaatnya bagi proyek tenaga surya.','<p>EPC adalah singkatan dari Engineering, Procurement, and Construction. Dalam skema ini, satu kontraktor bertanggung jawab atas keseluruhan proyek, mulai dari desain hingga sistem beroperasi.</p><h2>Tiga Pilar EPC</h2><ul><li><strong>Engineering:</strong> studi teknis, desain, dan perhitungan.</li><li><strong>Procurement:</strong> pengadaan material dan peralatan sesuai spesifikasi.</li><li><strong>Construction:</strong> pelaksanaan pekerjaan, pengujian, dan commissioning.</li></ul><h2>Manfaat bagi Pemilik Proyek</h2><p>Dengan satu titik tanggung jawab, koordinasi menjadi lebih sederhana, risiko antar-pekerjaan berkurang, dan kualitas lebih mudah dikendalikan.</p><p><em>Artikel ini adalah contoh konten. Ganti atau hapus melalui admin.</em></p>','assets/images/placeholders/blog-2.svg','Tim Elvara','published','2026-11-26 09:00:00',NULL,NULL,0,1),
+(1,'Cara Membaca Datasheet Panel Surya dan Inverter','cara-membaca-datasheet-panel-surya-dan-inverter','Beberapa angka di datasheet menentukan cocok tidaknya panel dengan inverter. Ini yang perlu Anda lihat lebih dulu.','<p>Datasheet memuat banyak angka, tetapi hanya sebagian yang dipakai saat mencocokkan panel dengan inverter. Bagian berikut membahas yang paling sering dibutuhkan sebelum memesan barang.</p><h2>Di datasheet panel</h2><ul><li><strong>Pmax:</strong> daya maksimum panel dalam Wp, diukur pada kondisi uji standar (STC).</li><li><strong>Voc:</strong> tegangan saat panel tidak terhubung ke beban. Nilainya naik ketika suhu turun.</li><li><strong>Isc dan Imp:</strong> arus hubung singkat dan arus pada titik daya maksimum.</li><li><strong>Dimensi dan berat:</strong> dibutuhkan untuk menghitung dudukan dan pengiriman.</li></ul><h2>Di datasheet inverter</h2><ul><li><strong>Tegangan input DC maksimum:</strong> batas yang tidak boleh dilewati oleh total Voc satu string.</li><li><strong>Rentang MPPT:</strong> tegangan kerja string sebaiknya berada di dalam rentang ini.</li><li><strong>Arus input maksimum per MPPT:</strong> bandingkan dengan arus panel dan jumlah string paralel.</li></ul><h2>Contoh pengecekan</h2><p>Kalikan Voc panel dengan jumlah panel dalam satu string, lalu beri kelonggaran untuk suhu terendah di lokasi. Hasilnya harus tetap di bawah tegangan input DC maksimum inverter. Perhitungan akhir sebaiknya diperiksa oleh perancang sistem Anda.</p><p><em>Artikel ini adalah contoh konten. Ganti atau hapus melalui admin.</em></p>','assets/images/placeholders/blog-2.svg','Tim Elvara','published','2026-11-26 09:00:00',NULL,NULL,0,1),
 (2,'Cara Kerja Baterai Penyimpanan Energi pada Sistem Tenaga Surya','cara-kerja-baterai-penyimpanan-energi-pada-sistem-tenaga-surya','Baterai memungkinkan energi surya digunakan di luar jam matahari. Pahami prinsip kerja dan komponen pendukungnya.','<p>Panel surya hanya menghasilkan listrik saat ada cahaya matahari. Baterai menyimpan kelebihan energi tersebut agar dapat dipakai malam hari atau saat terjadi gangguan jaringan.</p><h2>Komponen Utama</h2><p>Sistem penyimpanan energi umumnya terdiri dari modul baterai, Battery Management System (BMS) yang menjaga keamanan dan umur pakai, serta inverter yang mengatur aliran daya.</p><h2>Hal yang Perlu Diperhatikan</h2><ul><li>Kapasitas penyimpanan sesuai pola pemakaian.</li><li>Kompatibilitas dengan inverter.</li><li>Kondisi lingkungan dan ventilasi pemasangan.</li><li>Proteksi dan standar keselamatan.</li></ul><p><em>Artikel ini adalah contoh konten. Ganti atau hapus melalui admin.</em></p>','assets/images/placeholders/blog-3.svg','Tim Elvara','published','2026-11-12 09:00:00',NULL,NULL,0,1),
 (3,'Panduan Perawatan Panel Surya agar Performa Tetap Optimal','panduan-perawatan-panel-surya-agar-performa-tetap-optimal','Perawatan rutin sederhana membantu menjaga produksi energi dan memperpanjang usia sistem.','<p>Sistem tenaga surya relatif minim perawatan, namun inspeksi dan pembersihan berkala tetap penting untuk menjaga performa.</p><h2>Pembersihan</h2><p>Debu, kotoran burung, dan dedaunan dapat menghalangi cahaya. Bersihkan dengan air bersih dan alat lembut sesuai petunjuk, serta hindari bahan abrasif.</p><h2>Inspeksi</h2><p>Periksa kondisi kabel, konektor, struktur dudukan, dan inverter secara berkala. Perhatikan jika produksi energi menurun tanpa sebab yang jelas.</p><h2>Keselamatan</h2><p>Pekerjaan di atap dan kelistrikan sebaiknya dilakukan oleh teknisi yang kompeten dengan perlengkapan keselamatan yang sesuai.</p><p><em>Artikel ini adalah contoh konten. Ganti atau hapus melalui admin.</em></p>','assets/images/placeholders/blog-4.svg','Tim Elvara','published','2026-10-29 09:00:00',NULL,NULL,0,1),
 (3,'Langkah Menghitung Kebutuhan Energi Sebelum Memasang PLTS','langkah-menghitung-kebutuhan-energi-sebelum-memasang-plts','Perencanaan yang baik dimulai dari memahami pola konsumsi listrik Anda. Berikut langkah dasarnya.','<p>Sebelum menentukan kapasitas sistem, langkah pertama adalah memahami berapa banyak dan kapan listrik Anda digunakan.</p><h2>1. Kumpulkan Data Pemakaian</h2><p>Gunakan tagihan listrik beberapa bulan terakhir untuk melihat rata-rata dan pola konsumsi.</p><h2>2. Identifikasi Beban</h2><p>Catat peralatan utama beserta jam pemakaiannya, terutama beban yang berjalan pada siang hari.</p><h2>3. Evaluasi Lokasi</h2><p>Periksa luas dan orientasi atap atau lahan, bayangan, serta kondisi struktur.</p><h2>4. Tentukan Tujuan</h2><p>Apakah ingin menekan biaya, memiliki cadangan daya, atau mandiri energi? Tujuan menentukan konfigurasi yang tepat.</p><p><em>Artikel ini adalah contoh konten. Ganti atau hapus melalui admin.</em></p>','assets/images/placeholders/blog-5.svg','Tim Elvara','published','2026-10-15 09:00:00',NULL,NULL,0,1),

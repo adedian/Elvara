@@ -33,8 +33,8 @@ require ELVARA_ROOT . '/includes/header.php';
   <div class="container">
     <div class="hero__grid">
       <div class="hero__text">
-        <p class="hero__eyebrow"><?= e(setting('hero_eyebrow', 'Distributor komponen PLTS')) ?></p>
-        <h1 id="hero-title"><?= e(setting('hero_headline', 'Komponen PLTS untuk proyek Anda')) ?></h1>
+        <?php if ($eyebrow = trim((string) setting('hero_eyebrow'))): ?><p class="hero__eyebrow"><?= e($eyebrow) ?></p><?php endif; ?>
+        <h1 id="hero-title"><?= e(setting('hero_headline', 'Solusi untuk kebutuhan komponen PLTS Anda')) ?></h1>
         <p class="hero__sub"><?= e(setting('hero_subheadline')) ?></p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="<?= e(url('hubungi-kami')) ?>"><?= e(setting('hero_cta_primary', 'Minta penawaran')) ?> <?= icon('arrow-right', '', 18) ?></a>

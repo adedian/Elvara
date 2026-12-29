@@ -21,7 +21,8 @@ $tabs = [
         'whatsapp' => ['Nomor WhatsApp', 'phone', 'max' => 25, 'hint' => 'Format internasional, mis. 628xxxxxxxxxx. Tombol WhatsApp hanya muncul bila diisi.'],
         'whatsapp_message' => ['Pesan awal WhatsApp', 'textarea', 'max' => 300],
         'hours' => ['Jam Operasional', 'textarea', 'max' => 300],
-        'maps_embed' => ['Google Maps Embed', 'maps', 'hint' => 'Tempel URL embed atau seluruh kode iframe dari Google Maps › Bagikan › Sematkan peta.'],
+        'maps_embed' => ['Google Maps Embed', 'maps', 'hint' => 'Tempel URL embed atau seluruh kode iframe dari Google Maps › Bagikan › Sematkan peta. Bisa juga memakai koordinat: https://www.google.com/maps?q=-7.278959,112.645624&z=17&output=embed'],
+        'maps_label' => ['Nama lokasi di bawah peta', 'text', 'max' => 120, 'hint' => 'Tombol “Petunjuk arah” muncul bila URL peta memakai koordinat.'],
     ]],
     'social' => ['label' => 'Media Sosial', 'group' => 'social', 'fields' => [
         'facebook' => ['Facebook', 'url'], 'instagram' => ['Instagram', 'url'], 'linkedin' => ['LinkedIn', 'url'],
@@ -122,7 +123,7 @@ if (is_post()) {
                     if (preg_match('/<iframe[^>]+src=["\']([^"\']+)["\']/i', $s, $mm)) {
                         $s = html_entity_decode($mm[1]);
                     }
-                    if (!preg_match('#^https://(www\.)?(google\.[a-z.]+/maps|maps\.google\.[a-z.]+|www\.openstreetmap\.org)/#i', $s)) {
+                    if (!preg_match('#^https://(www\.)?(google\.[a-z.]+/maps(?=[/?])|maps\.google\.[a-z.]+(?=/)|www\.openstreetmap\.org(?=/))#i', $s)) {
                         $errors[] = $label . ' harus berupa URL embed dari Google Maps atau OpenStreetMap (https).';
                     }
                 }

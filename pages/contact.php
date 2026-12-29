@@ -46,7 +46,8 @@ if (is_post()) {
 
     if (mb_strlen($in['name']) < 2 || mb_strlen($in['name']) > 120) $errors['name'] = 'Nama wajib diisi (2–120 karakter).';
     if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($in['email']) > 190) $errors['email'] = 'Masukkan alamat email yang valid.';
-    if ($in['phone'] !== '' && !preg_match('/^[0-9+()\-\s.]{6,25}$/', $in['phone'])) $errors['phone'] = 'Nomor telepon tidak valid.';
+    if ($in['phone'] === '') $errors['phone'] = 'Nomor telepon wajib diisi.';
+    elseif (!preg_match('/^[0-9+()\-\s.]{6,25}$/', $in['phone']) || strlen(preg_replace('/\D/', '', $in['phone'])) < 6) $errors['phone'] = 'Nomor telepon tidak valid.';
     if (mb_strlen($in['company']) > 160) $errors['company'] = 'Nama perusahaan terlalu panjang.';
     if (mb_strlen($in['subject']) < 3 || mb_strlen($in['subject']) > 200) $errors['subject'] = 'Subjek wajib diisi (3–200 karakter).';
     if (mb_strlen($in['message']) < 10 || mb_strlen($in['message']) > 5000) $errors['message'] = 'Pesan wajib diisi (10–5000 karakter).';
@@ -99,7 +100,8 @@ $productId = old('product_id', $prefill['product_id']);
 $ts = (string)time();
 $tsToken = $ts . '.' . hash_hmac('sha256', $ts, csrf_token());
 
-$address = setting('address'); $email = setting('email'); $phone = setting('phone'); $hours = setting('hours'); $maps = setting('maps_embed');
+$address = setting('address'); $email = setting('email'); $phone = setting('phone'); $hours = setting('hours'); $maps = setting('maps_embed'); $mapsLabel = setting('maps_label');
+$mapsPoint = preg_match('/[?&]q=(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/', $maps, $mp) ? $mp[1] . ',' . $mp[2] : '';
 $wa = wa_link();
 page_meta([
     'title' => 'Hubungi Kami',
@@ -122,12 +124,20 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
         <div class="info"><span class="ico"><?= icon('mail', '', 24) ?></span><div><h3>Email</h3><p><?= $email !== '' ? '<a href="mailto:' . e($email) . '">' . e($email) . '</a>' : $pending ?></p></div></div>
         <div class="info"><span class="ico"><?= icon('whatsapp', '', 24) ?></span><div><h3>WhatsApp</h3><p><?= $wa !== '' ? '<a href="' . e($wa) . '" target="_blank" rel="noopener">' . e(setting('whatsapp')) . '</a>' : $pending ?></p></div></div>
         <div class="info"><span class="ico"><?= icon('clock', '', 24) ?></span><div><h3>Jam operasional</h3><p><?= $hours !== '' ? nl2br(e($hours)) : $pending ?></p></div></div>
-        <div class="map-frame" data-reveal>
-          <?php if ($maps !== '' && preg_match('#^https://(www\.)?(google\.[a-z.]+/maps|maps\.google\.[a-z.]+|www\.openstreetmap\.org)/#i', $maps)): ?>
-            <iframe src="<?= e($maps) ?>" title="Lokasi <?= e(setting('site_name', 'Elvara')) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-card" data-reveal>
+        <div class="map-frame">
+          <?php if ($maps !== '' && preg_match('#^https://(www\.)?(google\.[a-z.]+/maps(?=[/?])|maps\.google\.[a-z.]+(?=/)|www\.openstreetmap\.org(?=/))#i', $maps)): ?>
+            <iframe src="<?= e($maps) ?>" title="Lokasi <?= e($mapsLabel ?: setting('site_name', 'Elvara')) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <?php else: ?>
             <div class="map-placeholder"><div><?= icon('map-pin', '', 36) ?><p style="margin-top:.6rem">Peta lokasi akan ditampilkan setelah alamat dikonfigurasi.</p></div></div>
           <?php endif; ?>
+        </div>
+        <?php if ($mapsLabel !== '' || $mapsPoint !== ''): ?>
+          <div class="map-info">
+            <p><?= icon('map-pin', '', 20) ?><span><?= e($mapsLabel ?: setting('site_name', 'Elvara')) ?></span></p>
+            <?php if ($mapsPoint !== ''): ?><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=<?= e($mapsPoint) ?>" target="_blank" rel="noopener">Petunjuk arah <?= icon('arrow-up-right', '', 18) ?></a><?php endif; ?>
+          </div>
+        <?php endif; ?>
         </div>
       </div>
 
@@ -144,7 +154,7 @@ $pending = '<span class="pending">Akan segera diperbarui</span>';
           <div class="form-grid form-grid--2">
             <div class="field<?= isset($errors['name']) ? ' has-error' : '' ?>"><label for="f-name">Nama <span class="req">*</span></label><input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" value="<?= e($val('name')) ?>"><span class="err"><?= e($errors['name'] ?? '') ?></span></div>
             <div class="field<?= isset($errors['email']) ? ' has-error' : '' ?>"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required maxlength="190" autocomplete="email" value="<?= e($val('email')) ?>"><span class="err"><?= e($errors['email'] ?? '') ?></span></div>
-            <div class="field<?= isset($errors['phone']) ? ' has-error' : '' ?>"><label for="f-phone">Nomor telepon</label><input id="f-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" value="<?= e($val('phone')) ?>"><span class="err"><?= e($errors['phone'] ?? '') ?></span></div>
+            <div class="field<?= isset($errors['phone']) ? ' has-error' : '' ?>"><label for="f-phone">Nomor telepon <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" required maxlength="25" autocomplete="tel" value="<?= e($val('phone')) ?>"><span class="err"><?= e($errors['phone'] ?? '') ?></span></div>
             <div class="field<?= isset($errors['company']) ? ' has-error' : '' ?>"><label for="f-company">Perusahaan</label><input id="f-company" name="company" type="text" maxlength="160" autocomplete="organization" value="<?= e($val('company')) ?>"><span class="err"><?= e($errors['company'] ?? '') ?></span></div>
             <div class="field span-2<?= isset($errors['subject']) ? ' has-error' : '' ?>"><label for="f-subject">Subjek <span class="req">*</span></label><input id="f-subject" name="subject" type="text" required maxlength="200" placeholder="Contoh: penawaran inverter 50 kW" value="<?= e($val('subject')) ?>"><span class="err"><?= e($errors['subject'] ?? '') ?></span></div>
             <div class="field span-2<?= isset($errors['message']) ? ' has-error' : '' ?>"><label for="f-message">Pesan <span class="req">*</span></label><textarea id="f-message" name="message" required maxlength="5000" placeholder="Tipe produk, jumlah, dan lokasi pengiriman"><?= e($val('message')) ?></textarea><span class="err"><?= e($errors['message'] ?? '') ?></span></div>

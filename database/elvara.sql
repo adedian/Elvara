@@ -276,7 +276,8 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 ('whatsapp','+62 8222 0333 263','contact'),
 ('whatsapp_message','Halo Elvara, saya ingin menanyakan harga dan ketersediaan produk.','contact'),
 ('hours','08.00 - 17.00','contact'),
-('maps_embed','https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1979!2d112.64561!3d-7.2789576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fd760fb90039%3A0x8e6462e67e034fa5!2sPT%20Hexa%20Multi%20Energi!5e0!3m2!1sid!2sid','contact'),
+('maps_embed','https://www.google.com/maps?q=-7.278959,112.645624&z=17&hl=id&output=embed','contact'),
+('maps_label','Elvara Renewable Energy Solution','contact'),
 ('facebook','','social'),
 ('instagram','','social'),
 ('linkedin','','social'),
@@ -307,9 +308,9 @@ INSERT INTO `website_settings` (`setting_key`,`setting_value`,`setting_group`) V
 <p>Kami berupaya menjaga keakuratan informasi, namun tidak bertanggung jawab atas kerugian yang timbul dari penggunaan informasi pada situs ini tanpa verifikasi lebih lanjut.</p>
 <h2>5. Hukum yang Berlaku</h2>
 <p>Syarat dan ketentuan ini tunduk pada hukum yang berlaku di wilayah operasional perusahaan.</p>','footer'),
-('hero_eyebrow','Distributor komponen PLTS','home'),
-('hero_headline','Komponen PLTS untuk proyek Anda','home'),
-('hero_subheadline','Solar panel, inverter, baterai, dan EV charger dari Jinko Solar dan SolaX Power. Cek spesifikasinya, unduh datasheet, lalu minta harga.','home'),
+('hero_eyebrow','','home'),
+('hero_headline','Solusi untuk kebutuhan komponen PLTS Anda','home'),
+('hero_subheadline','Elvara menyediakan seluruh komponen PLTS: solar panel, inverter, baterai, mounting system, sistem monitoring, komponen listrik, EV charger, dan pompa surya. Cek spesifikasinya, unduh datasheet, lalu hubungi kami segera.','home'),
 ('hero_cta_primary','Minta penawaran','home'),
 ('hero_cta_secondary','Lihat katalog','home'),
 ('hero_image','assets/images/placeholders/hero-solar-farm.svg','home'),
